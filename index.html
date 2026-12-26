@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="icon/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-title" content="ASHWARD">
-<script>/* 새 판이 올라가면: 처음 열 때는 바로 새로 불러오고, 앱으로 돌아올 때·10분마다 확인해서 "새 판" 띠를 띄움 */(function(){var V="20261226160840",shown=0;function go(t){location.replace(location.pathname+"?v="+t)}function chk(boot){try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;if(boot&&!sessionStorage.getItem("rl"+t)){sessionStorage.setItem("rl"+t,"1");go(t);return}if(shown||!document.body)return;shown=1;var d=document.createElement("div");d.style.cssText="position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483600;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;border-radius:12px;background:#2a1840;border:2px solid #e6c88a;color:#fff4dc;font:15px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.6)";d.innerHTML='<span>새 판이 나왔어요</span><button style="font:600 15px system-ui,sans-serif;padding:7px 14px;border-radius:9px;border:0;background:linear-gradient(#f3d79c,#c99a4e);color:#2a1408">지금 바꾸기</button>';d.querySelector("button").onclick=function(){go(t)};document.body.appendChild(d)}).catch(function(){})}catch(e){}}chk(1);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk(0)});addEventListener("pageshow",function(e){if(e.persisted)chk(0)});setInterval(function(){chk(0)},6e5)})();</script>
+<script>/* 새 판이 올라가면: 처음 열 때는 바로 새로 불러오고, 앱으로 돌아올 때·10분마다 확인해서 "새 판" 띠를 띄움 */(function(){var V="20261226162037",shown=0;function go(t){location.replace(location.pathname+"?v="+t)}function chk(boot){try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;if(boot&&!sessionStorage.getItem("rl"+t)){sessionStorage.setItem("rl"+t,"1");go(t);return}if(shown||!document.body)return;shown=1;var d=document.createElement("div");d.style.cssText="position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483600;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;border-radius:12px;background:#2a1840;border:2px solid #e6c88a;color:#fff4dc;font:15px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.6)";d.innerHTML='<span>새 판이 나왔어요</span><button style="font:600 15px system-ui,sans-serif;padding:7px 14px;border-radius:9px;border:0;background:linear-gradient(#f3d79c,#c99a4e);color:#2a1408">지금 바꾸기</button>';d.querySelector("button").onclick=function(){go(t)};document.body.appendChild(d)}).catch(function(){})}catch(e){}}chk(1);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk(0)});addEventListener("pageshow",function(e){if(e.persisted)chk(0)});setInterval(function(){chk(0)},6e5)})();</script>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#2a1840"><title>ASHWARD 동아시아 장 시험판</title>
 <meta name="claude:search" content="판타지 수집형 게임 ASHWARD의 동아시아 장 시험판. 가로 화면에서 세계지도로 지역을 고르고, 나라를 골라 옆에서 보는 진형 자동전투를 하고, 이기면 세뇌된 히로인을 해방해 기사의 성 명단에 합류시킨다. 기사단 레벨, 유대 선물, 별, 소환석 뽑기가 있고 어두운 보라와 금빛 화면에 일러스트 컷인이 나온다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1655,6 +1655,67 @@ html.ui2 #nlist .ncard.shadowc .na,html.ui2 #nlist.dense .ncard.shadowc .na{widt
 .u .art .bf i{font-size:10.5px;font-weight:700;line-height:15px;padding:0 4px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.6)}
 .u .art .bf .g1{background:rgba(18,88,46,.94);color:#d4ffe0;border:1px solid rgba(110,230,150,.8)}
 .u .art .bf .b1{background:rgba(112,20,38,.94);color:#ffd8de;border:1px solid rgba(255,130,150,.8)}
+/* 12-27 상세 정보 탭 카드(다크 판타지) */
+#dlg.hl .hlChips .awt,#dlg.hl .hlChip{font-size:calc(12.5px*var(--hz));padding:3px 10px;border-radius:2px;background:rgba(10,6,16,.6);border:1px solid rgba(232,184,106,.45);color:#f0d9a8;letter-spacing:.04em}
+#dlg.hl .hlChips .awt{background:linear-gradient(90deg,rgba(194,65,107,.35),rgba(232,184,106,.25));border-color:rgba(232,184,106,.8);color:#fff2d6;font-weight:700}
+#dlg.hl .hiSay{position:relative;margin:2px 0 10px;padding:12px 16px 12px 18px;border-radius:2px;background:linear-gradient(90deg,rgba(232,184,106,.08),rgba(255,255,255,.02));border:1px solid rgba(243,238,232,.1);border-left:3px solid #e8b86a;font-size:calc(15px*var(--hz));color:#f3ece0}
+#dlg.hl .hiSay b{display:block;font-size:calc(11.5px*var(--hz));letter-spacing:.16em;margin:0 0 3px;color:#e8b86a}
+#dlg.hl .hiGrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:10px}
+#dlg.hl .hiC{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px 14px 13px;border-radius:2px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid rgba(243,238,232,.12);min-width:0}
+#dlg.hl .hiC::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--dfa,linear-gradient(90deg,#c2416b,#e8b86a));opacity:.85}
+#dlg.hl .hiC>small{font-size:calc(11.5px*var(--hz));letter-spacing:.14em;color:rgba(243,238,232,.62)}
+#dlg.hl .hiC>span{font-size:calc(12.5px*var(--hz));line-height:1.45;color:rgba(243,238,232,.72)}
+#dlg.hl .hiC>span b{color:#ffe1a6}
+#dlg.hl .hiLv small{white-space:nowrap}#dlg.hl .hiLv b{font-size:calc(40px*var(--hz));line-height:1;font-weight:800;color:#ffe1a6;font-variant-numeric:tabular-nums}
+#dlg.hl .hiStars,#dlg.hl .hiHearts{display:flex;gap:4px;font-size:calc(22px*var(--hz));line-height:1}
+#dlg.hl .hiStars i,#dlg.hl .hiHearts i{font-style:normal;color:rgba(243,238,232,.16)}
+#dlg.hl .hiStars i.aw{text-shadow:0 0 0 transparent}
+#dlg.hl .hiStars i.on{color:#ffd36a;text-shadow:0 0 10px rgba(255,200,90,.55)}
+#dlg.hl .hiHearts i.on{color:#ff7d9c;text-shadow:0 0 10px rgba(255,110,150,.5)}
+#dlg.hl .hiBar{height:6px;border-radius:0;background:rgba(255,255,255,.08);overflow:hidden;clip-path:polygon(0 0,100% 0,calc(100% - 4px) 100%,0 100%)}
+#dlg.hl .hiBar s{display:block;height:100%;background:linear-gradient(90deg,#b8893f,#ffe1a6)}
+#dlg.hl .hiBar.rose s{background:linear-gradient(90deg,#c2416b,#ff9cb6)}
+#dlg.hl .hiAct{margin-top:auto;display:flex}
+#dlg.hl .hiAct .btn{flex:1;min-height:calc(38px*var(--hz));font-size:calc(14px*var(--hz));margin:2px 0 0}
+#dlg.hl .hiAct .btn .pv{display:none}
+#dlg.hl .hiAct .btn{white-space:nowrap;padding-left:6px;padding-right:6px}
+html.short #dlg.hl .hiAct .btn{min-height:28px;font-size:12px}html.short #dlg.hl .hiC>span{font-size:11px;line-height:1.35}html.short #dlg.hl .hiStars,html.short #dlg.hl .hiHearts{font-size:16px}html.short #dlg.hl .hiSay{font-size:13px}html.short #dlg.hl .hiSay b{font-size:10px;margin:0}
+#dlg.hl .hiAw{grid-column:1/-1}
+#dlg.hl .hiRoad{display:flex;align-items:center;gap:8px}
+#dlg.hl .hiRoad em{flex:1;height:1px;background:linear-gradient(90deg,rgba(232,184,106,.5),rgba(232,184,106,.12))}
+#dlg.hl .hiRoad span{display:flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid rgba(243,238,232,.14);background:rgba(10,6,16,.5);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);color:rgba(243,238,232,.5);font-size:calc(13px*var(--hz))}
+#dlg.hl .hiRoad span i{font-style:normal;font-size:calc(12px*var(--hz));color:rgba(255,211,106,.45)}
+#dlg.hl .hiRoad span.on{border-color:rgba(232,184,106,.8);background:linear-gradient(90deg,rgba(194,65,107,.32),rgba(232,184,106,.22));color:#fff2d6}
+#dlg.hl .hiRoad span.on i{color:#ffd36a}
+#dlg.hl .hiRoad span.nx{border-color:rgba(232,184,106,.5);color:#f0d9a8;animation:hiNx 1.8s ease-in-out infinite}
+@keyframes hiNx{50%{box-shadow:inset 0 0 14px rgba(232,184,106,.35)}}
+#dlg.hl .hiTmp{margin-top:10px;opacity:.75}
+html.short #dlg.hl .hiGrid{gap:6px}html.short #dlg.hl .hiC{padding:8px 10px 9px;gap:4px}html.short #dlg.hl .hiLv small{white-space:nowrap}#dlg.hl .hiLv b{font-size:28px}html.short #dlg.hl .hiSay{padding:8px 12px;margin-bottom:6px}
+html.short #dlg.hl .hiRoad span{padding:4px 8px}
+html.port #dlg.hl .hiGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}html.port #dlg.hl .hiLv{grid-column:1/-1}
+#upfx{background:radial-gradient(ellipse at 28% 50%,color-mix(in srgb,var(--ec) 30%,transparent),transparent 62%),rgba(5,2,10,.975)}
+/* 12-27 승급·각성 수치: 한 줄씩 오르고 오른 만큼 표시 */
+#upfx .ufSt2{display:inline-grid;grid-template-columns:auto auto auto auto auto;column-gap:14px;row-gap:8px;align-items:baseline;margin:18px 0 10px;padding:14px 22px;background:rgba(10,6,16,.55);border:1px solid rgba(232,184,106,.3);border-radius:2px}
+#upfx .ufSt2>div{display:contents}
+#upfx .ufSt2>div>*{opacity:0;transform:translateX(-10px);transition:opacity .35s,transform .35s}
+#upfx .ufSt2>div.go>*{opacity:1;transform:none}
+#upfx .ufSt2 span{color:rgba(243,238,232,.65);font-size:18px;text-align:right}
+#upfx .ufSt2 b{font-size:22px;color:rgba(243,238,232,.75);font-variant-numeric:tabular-nums;text-align:right}
+#upfx .ufSt2 em{font-style:normal;color:#e8b86a;font-size:14px}
+#upfx .ufSt2 .cnt{color:#ffe08a;font-size:28px;font-weight:800;text-align:left;min-width:3.4em}
+#upfx .ufSt2 .ud{white-space:nowrap;font-style:normal;color:#8dffb0;font-size:17px;font-weight:700;opacity:0!important;transform:scale(.6)!important;transition:opacity .3s,transform .35s cubic-bezier(.2,1.8,.4,1)!important}
+#upfx .ufSt2 .ud small{font-size:13px;color:rgba(141,255,176,.75);font-weight:500}
+#upfx .ufSt2>div.end .ud{opacity:1!important;transform:none!important}
+#upfx .ufSt2>div.end .cnt{text-shadow:0 0 14px rgba(255,210,110,.7)}
+#upfx .ufSt2>div.pw span{color:#e8b86a;font-weight:700}
+#upfx .ufSt2>div.pw .cnt{font-size:36px}
+#upfx .ufSt2>div.pw b:not(.cnt){font-size:24px}
+#upfx p{animation:none;opacity:0;transition:opacity .4s}
+#upfx .ufHint{animation:none;opacity:0;transition:opacity .4s;font-size:14px;color:#f0d9a8;margin-top:14px}
+#upfx.done p,#upfx.done .ufHint{opacity:1}
+#upfx.done .ufHint{animation:hiNx 1.6s ease-in-out infinite}
+html.short #upfx h3{font-size:34px;margin:0 0 4px}html.short #upfx .ufStars i{font-size:28px}
+html.short #upfx .ufSt2{margin:8px 0 4px;padding:8px 14px;row-gap:3px}html.short #upfx .ufSt2 span{font-size:14px}html.short #upfx .ufSt2 b{font-size:16px}html.short #upfx .ufSt2 .cnt{font-size:20px}html.short #upfx .ufSt2>div.pw .cnt{font-size:24px}html.short #upfx .ufSt2 .ud{font-size:13px}
 </style>
 </head>
 <body><div id="topTint"></div>
@@ -1665,7 +1726,7 @@ html.ui2 #nlist .ncard.shadowc .na,html.ui2 #nlist.dense .ncard.shadowc .na{widt
   <div id="tBg"></div><div id="tRays"></div><div id="tHer"></div><div id="tDust"></div>
   <div class="logo ttl" aria-label="ASHWARD"><span>A</span><span>S</span><span>H</span><span>W</span><span>A</span><span>R</span><span>D</span></div>
   <div class="sub2">여신의 황혼</div>
-  <p>시험판 · 1~8장 · 수치와 대사는 임시예요 · <span class="bver">판 12.27 01:04</span></p>
+  <p>시험판 · 1~8장 · 수치와 대사는 임시예요 · <span class="bver">판 12.27 01:19</span></p>
   <div id="tProg"></div>
   <div id="tBtns">
     <button class="btn sub" id="bReset">처음부터 다시</button>
@@ -1679,7 +1740,7 @@ html.ui2 #nlist .ncard.shadowc .na,html.ui2 #nlist.dense .ncard.shadowc .na{widt
   <div id="hBg"></div><div id="hGlow"></div>
   <div id="hStage"><div id="hHer" class="art"></div></div><div id="hShade"></div><div id="hSay"></div><div id="hName"></div>
   <div id="hTop">
-    <div id="hLv"><b id="hLvN">Lv 1</b><span>기사단</span></div><span class="bver hv">판 12.27 01:04</span>
+    <div id="hLv"><b id="hLvN">Lv 1</b><span>기사단</span></div><span class="bver hv">판 12.27 01:19</span>
     <span class="sp"></span>
     <div id="hRes" data-res></div>
     <button class="hsm fsb" style="display:none" aria-label="전체 화면">전체 화면</button><button class="hsm snd" aria-label="소리">소리 켬</button>
@@ -2918,11 +2979,17 @@ function bustFit(box,h){const e=box.firstChild;art(e,h,"full");const f=FACE[h.k]
 /* 승급 연출: 상반신·새 별이 박히고 능력치가 오름, 3성부터는 각성 컷인 */
 function starFx(k,st,b0,b1){const h=BY[k],U=$("upfx");if(!h||!U)return;
   U.style.setProperty("--ec",ECOL[h.e]||"#ffd27a");U.className="";void U.offsetWidth;
-  const aw=st>=3?AWN[st-2]:"";
-  U.innerHTML='<div class="ufH"><div class="art"></div></div><div class="ufIn"><small>'+esc(h.n)+'</small><h3>'+(aw?esc(aw):st+"성 승급")+'</h3><div class="ufStars">'+[1,2,3,4,5].map(i=>'<i class="'+(i<st?"on":i===st?"new":"")+'">'+(i<=st?"★":"☆")+'</i>').join("")+'</div><div class="ufSt">'+[["체력","hp"],["공격","atk"],["방어","def"]].map(([n,f])=>'<div><span>'+n+'</span><b>'+b0[f]+'</b><em>→</em><b class="cnt" data-a="'+b0[f]+'" data-n="'+b1[f]+'">'+b0[f]+'</b></div>').join("")+'</div><p>'+(aw?"각성하면 필살기가 더 강해져요":"모든 능력치가 올랐어요")+'</p><div class="ufHint">눌러서 '+(aw?"각성 컷인 보기":"닫기")+'</div></div>';
+  const aw=st>=3?AWN[st-2]:"",fm=v=>Math.round(v).toLocaleString("ko-KR");
+  /* 12-27 진국님 "각성 시 수치 변동이 매우 짧게 지나감": 한 줄씩 천천히 오르고 오른 만큼 표시, 다 오를 때까지 눌러도 닫히지 않고 바로 끝 값으로 */
+  const R=[["전투력",pwOf(b0),pwOf(b1),1],["체력",b0.max,b1.max],["공격",b0.atk,b1.atk],["방어",b0.def,b1.def]];
+  U.innerHTML='<div class="ufH"><div class="art"></div></div><div class="ufIn"><small>'+esc(h.n)+'</small><h3>'+(aw?esc(aw):st+"성 승급")+'</h3><div class="ufStars">'+[1,2,3,4,5].map(i=>'<i class="'+(i<st?"on":i===st?"new":"")+'">'+(i<=st?"★":"☆")+'</i>').join("")+'</div><div class="ufSt2">'+R.map(([n,a,b,pw],i)=>'<div class="'+(pw?"pw":"")+'" style="--d:'+(i*.55)+'s"><span>'+n+'</span><b>'+fm(a)+'</b><em>▶</em><b class="cnt" data-a="'+a+'" data-n="'+b+'">'+fm(a)+'</b><i class="ud">+'+fm(b-a)+(a>0?' <small>('+((b/a-1)*100).toFixed(1)+'%)</small>':'')+'</i></div>').join("")+'</div><p>'+(aw?"각성 보너스로 능력 +5% · 필살기도 더 강해져요":"모든 능력치가 올랐어요")+'</p><div class="ufHint">눌러서 '+(aw?"각성 컷인 보기":"닫기")+'</div></div>';
   bustFit(U.querySelector(".ufH"),h);U.classList.add("on");
-  const T=[setTimeout(()=>{sfx("pillar");U.classList.add("hit")},520),setTimeout(()=>{const cs=[...U.querySelectorAll(".cnt")],s0=performance.now();const tick=()=>{if(!U.classList.contains("on"))return;const q=Math.min(1,(performance.now()-s0)/650),e=1-Math.pow(1-q,3);cs.forEach(c=>c.textContent=Math.round(+c.dataset.a+(c.dataset.n-c.dataset.a)*e));if(q<1)requestAnimationFrame(tick);else sfx("gacha")};tick()},900)];
-  U.onclick=()=>{if(Date.now()-U._t<400)return;T.forEach(clearTimeout);U.classList.remove("on","hit");U.onclick=null;if(aw)previewCut(k,0,{title:aw,sub:h.n+" · "+st+"성"})};U._t=Date.now()}
+  const rows=[...U.querySelectorAll(".ufSt2>div")],DUR=1100,GAP=550,ST0=1000;let done=false;
+  const fin=()=>{if(done)return;done=true;T.forEach(clearTimeout);rows.forEach(r=>{r.classList.add("go","end");const c=r.querySelector(".cnt");c.textContent=fm(+c.dataset.n)});U.classList.add("hit","done")};
+  const run=(r,i)=>{r.classList.add("go");const c=r.querySelector(".cnt"),a=+c.dataset.a,b=+c.dataset.n,s0=performance.now();sfx(i?"act":"pillar");
+    const tick=()=>{if(!U.classList.contains("on")||done)return;const q=Math.min(1,(performance.now()-s0)/DUR),e=1-Math.pow(1-q,3);c.textContent=fm(a+(b-a)*e);if(q<1)requestAnimationFrame(tick);else{r.classList.add("end");if(i===rows.length-1){sfx("gacha");done=true;U.classList.add("done")}}};tick()};
+  const T=[setTimeout(()=>{sfx("pillar");U.classList.add("hit")},520)].concat(rows.map((r,i)=>setTimeout(()=>run(r,i),ST0+i*GAP)));
+  U.onclick=()=>{if(Date.now()-U._t<400)return;if(!done){fin();return}T.forEach(clearTimeout);U.classList.remove("on","hit","done");U.onclick=null;if(aw)previewCut(k,0,{title:aw,sub:h.n+" · "+st+"성"})};U._t=Date.now()}
 /* 기사단 레벨 업: 화면 가운데 큰 숫자가 튀어 오름(막지 않음) */
 function lvFx(lv){const e=document.createElement("div");e.className="lvfx";e.innerHTML='<small>기사단 레벨</small><b>'+lv+'</b>';$("app").appendChild(e);sfx("gacha");setTimeout(()=>e.remove(),1400)}
 function story(slides,done){
@@ -3109,7 +3176,18 @@ function heroLand(D,k,h,o,u){
   const pane={};HTABS.forEach(([id])=>{const d=document.createElement("div");d.className="hlPane";d.dataset.t=id;pane[id]=d;box.appendChild(d)});
   const chips=[aw?'<span class="awt aw'+aw+'">'+AWN[aw]+'</span>':'',h.r?'<span class="hlChip">나라 대표</span>':'',h.w?'<span class="hlChip">초월 각성 후보</span>':'',o.pledged?'<span class="hlChip pl">♥ 서약함</span>':''].join("");
   if(chips){const c=document.createElement("div");c.className="hlChips";c.innerHTML=chips;pane.info.appendChild(c)}
-  [P.say,P.lv,P.star,P.bond,P.tmp].forEach(e=>e&&pane.info.appendChild(e));
+  /* 12-27 진국님 "각성 1단부터 전체적으로 디자인 개선": 정보 탭을 다크 판타지 카드로(대사 · 레벨 · 별 · 유대 · 각성 길) */
+  {if(P.say){P.say.classList.add("hiSay");pane.info.appendChild(P.say)}
+   const sc=starCost(o.star),cp=canPledge(h),gate=cp&&!o.pledged&&o.bond>=2,need=o.bond+1;
+   const bn=gate?(S.rings<1?"3단계는 서약이에요 · 반지는 그림자를 처음 이기면 받아요":"서약하면 3단계 · 능력 +10%"):(o.pledged?"서약함 · 능력 +10%":(cp?"2단계까지 선물, 3단계는 서약":"선물로 유대를 올려요"));
+   const nx=o.star>=5?"최고 별이에요":(o.star+1)+"성이 되면 "+(o.star+1>=3?AWN[o.star-1]:"능력이 올라요");
+   const G=document.createElement("div");G.className="hiGrid";
+   G.innerHTML='<div class="hiC hiLv"><small>기사단 레벨</small><b>'+S.lv+'</b><span>모든 히로인 공통</span></div>'+
+    '<div class="hiC hiSt"><small>별 · 조각</small><div class="hiStars">'+[1,2,3,4,5].map(i=>'<i class="'+(i<=o.star?"on":"")+(i>=3?" aw":"")+'">★</i>').join("")+'</div><div class="hiBar"><s style="width:'+(o.star>=5?100:Math.min(100,o.sh/sc*100)).toFixed(0)+'%"></s></div><span>조각 <b>'+o.sh+'</b>'+(o.star<5?' / '+sc:'')+' · '+esc(nx)+'</span><div class="hiAct" data-a="star"></div></div>'+
+    '<div class="hiC hiBd"><small>유대</small><div class="hiHearts">'+[1,2,3,4,5].map(i=>'<i class="'+(i<=o.bond?"on":"")+'">♥</i>').join("")+'</div><div class="hiBar rose"><s style="width:'+(o.bond>=5||gate?100:Math.min(100,o.bx/need*100)).toFixed(0)+'%"></s></div><span>'+(o.bond<5&&!gate?'선물 <b>'+o.bx+'</b> / '+need+' · ':'')+esc(bn)+'</span><div class="hiAct" data-a="bond"></div></div>'+
+    '<div class="hiC hiAw"><small>각성의 길 · 각성마다 능력 +5%</small><div class="hiRoad">'+[[3,"각성 1단"],[4,"각성 2단"],[5,"최종 각성"]].map(([n,t],i)=>'<span class="'+(o.star>=n?"on":o.star+1===n?"nx":"")+'"><i>'+n+'★</i><b>'+t+'</b></span>').join('<em></em>')+'</div><span>조각은 스킬 강화에도 써요</span></div>';
+   const sb=$("dStar"),bb=$("dGift")||$("dPl");if(sb)G.querySelector('[data-a="star"]').appendChild(sb);if(bb)G.querySelector('[data-a="bond"]').appendChild(bb);
+   pane.info.appendChild(G);if(P.tmp){P.tmp.classList.add("hiTmp");pane.info.appendChild(P.tmp)}}
   [P.skl,P.joint].forEach(e=>e&&pane.skill.appendChild(e));
   const lad=document.createElement("div");lad.className="hlAw";
   lad.innerHTML='<b>각성 단계</b>'+[[3,"각성 1단"],[4,"각성 2단"],[5,"최종 각성"]].map(([n,t],i)=>'<span class="'+(aw>i?"on":"")+'"><i>'+"★".repeat(n)+'</i>'+t+'<small>능력 +5%</small></span>').join("");
