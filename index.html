@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="icon/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-title" content="ASHWARD">
-<script>/* 새 판이 올라가면: 처음 열 때는 바로 새로 불러오고, 앱으로 돌아올 때·10분마다 확인해서 "새 판" 띠를 띄움 */(function(){var V="20261226131758",shown=0;function go(t){location.replace(location.pathname+"?v="+t)}function chk(boot){try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;if(boot&&!sessionStorage.getItem("rl"+t)){sessionStorage.setItem("rl"+t,"1");go(t);return}if(shown||!document.body)return;shown=1;var d=document.createElement("div");d.style.cssText="position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483600;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;border-radius:12px;background:#2a1840;border:2px solid #e6c88a;color:#fff4dc;font:15px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.6)";d.innerHTML='<span>새 판이 나왔어요</span><button style="font:600 15px system-ui,sans-serif;padding:7px 14px;border-radius:9px;border:0;background:linear-gradient(#f3d79c,#c99a4e);color:#2a1408">지금 바꾸기</button>';d.querySelector("button").onclick=function(){go(t)};document.body.appendChild(d)}).catch(function(){})}catch(e){}}chk(1);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk(0)});addEventListener("pageshow",function(e){if(e.persisted)chk(0)});setInterval(function(){chk(0)},6e5)})();</script>
+<script>/* 새 판이 올라가면: 처음 열 때는 바로 새로 불러오고, 앱으로 돌아올 때·10분마다 확인해서 "새 판" 띠를 띄움 */(function(){var V="20261226134343",shown=0;function go(t){location.replace(location.pathname+"?v="+t)}function chk(boot){try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;if(boot&&!sessionStorage.getItem("rl"+t)){sessionStorage.setItem("rl"+t,"1");go(t);return}if(shown||!document.body)return;shown=1;var d=document.createElement("div");d.style.cssText="position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483600;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;border-radius:12px;background:#2a1840;border:2px solid #e6c88a;color:#fff4dc;font:15px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.6)";d.innerHTML='<span>새 판이 나왔어요</span><button style="font:600 15px system-ui,sans-serif;padding:7px 14px;border-radius:9px;border:0;background:linear-gradient(#f3d79c,#c99a4e);color:#2a1408">지금 바꾸기</button>';d.querySelector("button").onclick=function(){go(t)};document.body.appendChild(d)}).catch(function(){})}catch(e){}}chk(1);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk(0)});addEventListener("pageshow",function(e){if(e.persisted)chk(0)});setInterval(function(){chk(0)},6e5)})();</script>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#2a1840"><title>ASHWARD 동아시아 장 시험판</title>
 <meta name="claude:search" content="판타지 수집형 게임 ASHWARD의 동아시아 장 시험판. 가로 화면에서 세계지도로 지역을 고르고, 나라를 골라 옆에서 보는 진형 자동전투를 하고, 이기면 세뇌된 히로인을 해방해 기사의 성 명단에 합류시킨다. 기사단 레벨, 유대 선물, 별, 소환석 뽑기가 있고 어두운 보라와 금빛 화면에 일러스트 컷인이 나온다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1511,6 +1511,138 @@ html:not(.port) #cLeft>.cdiv{top:calc(59px)}
 /* 홈 카드: 넘어갈 때 두 장 글자가 겹치지 않게(앞 장이 먼저 사라진 뒤 새 장) */
 .ban{transition:opacity .22s!important}
 .ban.on{transition:opacity .3s .22s!important}
+
+/* ===== 12-26 진국님 "전부 바꿔": 다크 판타지 디자인 (시안 v3 기준) =====
+   테두리 없는 아이콘·얇은 선·굵은 산세리프 제목·비스듬히 자른 판·일러 크게. 블러 없음, 글자 대비 또렷하게, 칸 글자 안 잘리게. */
+html{--bg:#0a0910;--ink:#f3eee8;--mute:rgba(243,238,232,.78);--gold:#e8b86a;--rose:#c2416b;--line:rgba(243,238,232,.18);--panel:rgba(16,14,24,.92);
+ --gd:#e8b86a;--frame:0 0 0 1px rgba(243,238,232,.16);--panel2:linear-gradient(160deg,rgba(20,18,30,.97),rgba(10,9,16,.97));--crn:linear-gradient(transparent,transparent);
+ --dfa:linear-gradient(100deg,#c2416b,#e8b86a);--dfs:0 1px 2px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.55)}
+*{font-family:"Noto Sans KR",system-ui,sans-serif!important}
+html,body{background:#0a0910!important}
+#app{background:#0a0910!important}
+h1,h2,.ttl{font-weight:900!important;letter-spacing:-.01em!important}
+html .bar h2,html #res h2,html .gbox h3,html #dlg .info h3,html #rinfo h3,html #title h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#f3eee8!important;text-shadow:var(--dfs)}
+/* 위 띠: 보라 띠 → 바탕과 같은 아주 진한 색 + 얇은 선 */
+.scr>.bar,#cLeft>.bar,#cRight>.bar,#hTop,#bat .bar.bbar{background:#0a0910!important;border-bottom:1px solid rgba(243,238,232,.14)!important;box-shadow:none!important}
+.scr>.bar::before,#hTop::before,#cLeft>.bar::before,#cRight>.bar::before{background:#0a0910!important;border-bottom:1px solid rgba(243,238,232,.14)!important;bottom:-1px!important}
+#chap #chNote{background:#0a0910!important;border-bottom:1px solid rgba(243,238,232,.1)!important;color:var(--mute)}
+.bar h2{font-size:22px!important}
+/* 버튼: 판 없이 얇은 선, 주요 버튼은 장미→금 비스듬한 판 */
+html .ico,html .hsm{border-radius:2px!important;background:transparent!important;box-shadow:inset 0 0 0 1px rgba(243,238,232,.22)!important;color:#f3eee8!important;font-weight:500;text-shadow:none}
+html .ico.hot{box-shadow:inset 0 0 0 1px var(--gold),0 0 10px rgba(232,184,106,.35)!important}
+html .misb.hot{background:rgba(194,65,107,.25)!important;color:#fff!important;box-shadow:inset 0 0 0 1px #c2416b!important}
+html .btn{border-radius:0!important;background:var(--dfa)!important;color:#140a10!important;font-weight:900!important;letter-spacing:.04em;box-shadow:0 0 22px rgba(194,65,107,.28)!important;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);padding-left:24px;padding-right:24px}
+html .btn.sub{background:rgba(243,238,232,.06)!important;color:#f3eee8!important;box-shadow:inset 0 0 0 1px rgba(243,238,232,.24)!important;clip-path:none;border-radius:2px!important}
+html .chips button,html .mtabs button{border-radius:2px!important;background:transparent!important;box-shadow:inset 0 0 0 1px rgba(243,238,232,.2)!important;color:#f3eee8!important}
+html .chips button.on,html .mtabs button.on{background:rgba(232,184,106,.16)!important;color:#ffd9a0!important;box-shadow:inset 0 0 0 1px var(--gold),inset 0 -2px 0 var(--gold)!important}
+/* 판·창: 장식 모서리 없이 얇은 선 */
+html .gbox,html #dlg .info,html #dexv .xvi,html #rinfo,html #scBox,html #toast{border-radius:2px!important;background:rgba(16,14,24,.94)!important;box-shadow:inset 0 0 0 1px rgba(243,238,232,.14)!important}
+html .rule,html .skl div,html .stats div,html .atd{border-radius:2px!important;background:rgba(243,238,232,.04)!important;box-shadow:inset 0 0 0 1px rgba(243,238,232,.1)!important}
+html #nlist .ncard::before,html #nlist .ncard::after{display:none!important}
+.ncard{border-radius:2px!important;background:rgba(16,14,24,.9)!important;box-shadow:inset 0 0 0 1px rgba(243,238,232,.14)!important}
+.ncard .meta b{font-weight:900!important;letter-spacing:-.01em}
+.ncard .meta span{color:var(--mute)!important}
+html #lobSay,html #hSay{border-radius:0!important;background:rgba(10,9,16,.82)!important;color:#f3eee8!important;box-shadow:inset 2px 0 0 #c2416b!important;font-weight:300}
+html #lobN,html #map .note,html #emo,html #hud{border-radius:2px!important;background:rgba(10,9,16,.85)!important;box-shadow:inset 0 0 0 1px rgba(243,238,232,.14)!important;color:#f3eee8}
+/* 히로인 카드 */
+html .hc{border-radius:2px!important;background:#121019!important;box-shadow:0 0 0 1px rgba(243,238,232,.14)!important}
+html .hc .ha,html .hc::before,html .hc.inp::before{border-radius:2px 2px 0 0!important}
+html .hc .t b{font-weight:700!important;color:#f3eee8!important}
+html .hc.gr-전설{box-shadow:0 0 0 1px rgba(232,184,106,.7)!important}
+html .hc.gr-초월{box-shadow:0 0 0 1px rgba(201,182,255,.8),0 0 10px rgba(201,182,255,.3)!important}
+html .hc.gr-영웅{box-shadow:0 0 0 1px rgba(181,140,255,.5)!important}
+html .hc.inp{box-shadow:0 0 0 2px var(--gold)!important}
+html .xc,html .mini,html .gc,html #party .slot{border-radius:2px!important}
+html .mini{background:#121019!important;box-shadow:inset 0 0 0 1px rgba(243,238,232,.14)!important}
+html #dlg .big,html #dexv #xvA,html #smRA{border-radius:2px!important;box-shadow:0 0 0 1px rgba(243,238,232,.14)!important}
+/* 지도 핀 */
+html .pin b{border-radius:0!important;font-weight:700!important;background:rgba(10,9,16,.86)!important;color:#f3eee8!important;box-shadow:inset 0 -2px 0 rgba(243,238,232,.3)!important;text-shadow:none}
+html .pin.live b{background:rgba(10,9,16,.9)!important;color:#ffd3dd!important;box-shadow:inset 0 -2px 0 #c2416b,0 0 10px rgba(194,65,107,.45)!important}
+html .pin.soon b{background:rgba(10,9,16,.9)!important;color:#ffd9a0!important;box-shadow:inset 0 -2px 0 var(--gold)!important}
+html .pin.done b{background:rgba(10,9,16,.9)!important;color:#bdf0cb!important;box-shadow:inset 0 -2px 0 #7fcf98!important}
+/* 전투 위 버튼 */
+html .rb{background:transparent!important;box-shadow:inset 0 0 0 1px rgba(243,238,232,.28)!important}
+html .rb.on,html #bMan.on{box-shadow:inset 0 0 0 1px var(--gold)!important;color:#ffd9a0!important}
+#bClk{border-radius:2px!important}
+/* 승리 화면 제목 */
+html #res h2{font-size:54px!important;letter-spacing:.06em!important}
+html #res h2::after{background:var(--dfa)!important;height:2px!important;width:120px!important}
+/* 타이틀 */
+html #title .logo{color:#f3eee8!important;font-weight:900!important;letter-spacing:.12em!important;text-shadow:0 2px 24px rgba(194,65,107,.45),var(--dfs)!important}
+html #title .sub2{font-weight:300!important;letter-spacing:.3em!important;color:#ffd9a0}
+
+/* ----- 홈 화면: 시안 배치 ----- */
+#hBg{display:none!important}
+#home{background:#0a0910!important}
+#hStage{left:auto!important;right:6%!important;transform:none!important;top:0!important}
+#home::after{content:"";position:absolute;z-index:2;pointer-events:none;top:calc(-1*var(--st));bottom:calc(-1*var(--sb));left:calc(-1*var(--sl));right:calc(-1*var(--sr));
+ background:linear-gradient(90deg,#0a0910 22%,rgba(10,9,16,.55) 46%,transparent 62%),linear-gradient(0deg,rgba(10,9,16,.92) 0,transparent 30%),linear-gradient(180deg,rgba(10,9,16,.85) 0,transparent 16%),linear-gradient(270deg,rgba(10,9,16,.85) 0,rgba(10,9,16,.5) 15%,transparent 28%)}
+#hShade{display:none!important}
+#hTop{background:transparent!important;border-bottom:0!important;z-index:6!important;height:64px!important}
+#hTop::before{display:none!important}
+#hLv{background:transparent!important;box-shadow:none!important;padding:0!important;gap:10px!important}
+#hLv b{min-width:0!important;width:42px!important;height:42px!important;border-radius:50%!important;background:transparent!important;color:#f3eee8!important;font-size:15px!important;font-weight:900!important;box-shadow:inset 0 0 0 2px rgba(243,238,232,.16),inset 3px -2px 0 -1px var(--gold)!important}
+#hLv span{font-size:14px!important;color:#f3eee8!important;font-weight:500}
+#hRes{gap:0!important;padding:4px 10px;background:rgba(10,9,16,.75);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+#hRes .rs{background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0 10px 0 6px!important;position:relative;text-shadow:var(--dfs)}
+#hRes .rs+.rs::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:1px;background:rgba(243,238,232,.2)}
+#hRes .rs b{color:#f3eee8!important;font-weight:500!important}
+.hsm{background:transparent!important;box-shadow:inset 0 0 0 1px rgba(243,238,232,.22)!important;border-radius:2px!important}
+#hName{left:max(48px,calc(var(--sl) + 10px))!important;top:24%!important;bottom:auto!important;z-index:5!important;background:none!important;border:0!important;padding:0!important;
+ font-size:76px!important;font-weight:900!important;line-height:1!important;letter-spacing:-.03em!important;color:#f3eee8!important;text-shadow:var(--dfs);max-width:40%;white-space:nowrap}
+#hName::before{content:"LOBBY";display:block;margin-bottom:16px;font-size:12px;font-weight:500;letter-spacing:.32em;color:var(--gold);padding-left:36px;background:linear-gradient(var(--gold),var(--gold)) left center/26px 1px no-repeat}
+#hName small{display:block!important;margin-top:12px!important;font-size:16px!important;font-weight:300!important;letter-spacing:.04em!important;color:var(--mute)!important}
+#hSay{left:max(48px,calc(var(--sl) + 10px))!important;right:auto!important;top:auto!important;bottom:auto!important;top:calc(24% + 150px)!important;width:340px!important;z-index:5!important;padding:10px 16px!important;font-size:15px!important;line-height:1.65!important}
+#hBan{left:max(48px,calc(var(--sl) + 10px))!important;top:auto!important;bottom:38px!important;width:330px!important;z-index:5!important}
+#hBanIn{border-radius:0!important;box-shadow:none!important;height:auto!important;min-height:92px;clip-path:polygon(0 0,100% 0,calc(100% - 20px) 100%,0 100%);background:rgba(16,14,24,.9)}
+.ban{background:linear-gradient(90deg,rgba(16,14,24,0) 0,rgba(16,14,24,.95) 30%),var(--bimg,none) left center/auto 140% no-repeat,#100e18!important;padding:12px 30px 12px 104px!important}
+.ban b{font-weight:700!important;font-size:18px!important;color:#f3eee8!important}
+.ban span{color:var(--mute)!important;line-height:1.45}
+.ban em{border-radius:0!important;background:#c2416b!important}
+#hBanDots{justify-content:flex-start!important;margin-top:10px!important}
+#hBanDots i{width:16px!important;height:2px!important;border-radius:0!important;background:rgba(243,238,232,.18)!important}
+#hBanDots i.on{width:30px!important;background:var(--gold)!important}
+#hMenu{display:flex!important;flex-direction:column!important;gap:0!important;right:max(28px,calc(var(--sr) + 10px))!important;top:84px!important;padding:4px 16px;background:linear-gradient(90deg,rgba(10,9,16,.55),rgba(10,9,16,.85));z-index:6!important}
+.hb{height:auto!important;flex-direction:row-reverse!important;justify-content:flex-start!important;gap:14px!important;padding:13px 0!important;min-width:150px;border-radius:0!important;background:transparent!important;box-shadow:none!important;border-bottom:1px solid rgba(243,238,232,.12)!important;font-size:15px!important;font-weight:500;color:#f3eee8!important;text-shadow:var(--dfs)}
+.hb:last-child{border-bottom:0!important}
+.hb span{margin-left:auto}
+.hb svg{width:22px!important;height:22px!important;stroke:#f3eee8!important;filter:none!important;stroke-width:1.5!important}
+.hb .dot{right:-10px!important;top:50%!important;margin-top:-4px;width:7px!important;height:7px!important;box-shadow:0 0 8px #c2416b!important;background:#c2416b!important}
+#hGo{right:max(28px,calc(var(--sr) + 10px))!important;bottom:34px!important;width:300px!important;height:auto!important;min-height:104px;padding:16px 30px 14px 46px!important;border-radius:0!important;align-items:flex-start!important;
+ background:var(--dfa)!important;box-shadow:0 0 36px rgba(194,65,107,.35)!important;clip-path:polygon(24px 0,100% 0,100% 100%,0 100%);color:#140a10!important;animation:none!important}
+#hGo::before,#hGo::after{display:none!important}
+#hGo b{font-size:38px!important;font-weight:900!important;letter-spacing:.02em!important;margin:0!important;line-height:1.1}
+#hGo b::after{content:"→";margin-left:16px;font-weight:300}
+#hGo span{font-size:13px!important;font-weight:500!important;opacity:.85!important}
+.bver.hv{box-shadow:inset 0 0 0 1px rgba(243,238,232,.18)!important;border-radius:0!important}
+html.short #hName{top:84px!important;font-size:52px!important}
+html.short #hName::before{margin-bottom:10px}
+html.short #hName small{margin-top:8px!important;font-size:13px!important}
+html.short #hSay{display:none!important}
+html.short #hMenu{top:56px!important;padding:0 12px}
+html.short .hb{padding:6px 0!important;min-width:118px;font-size:13px!important}
+html.short .hb svg{width:18px!important;height:18px!important}
+html.short #hGo{width:230px!important;min-height:84px;padding:10px 22px 10px 40px!important;bottom:22px!important}
+html.short #hGo b{font-size:28px!important}
+html.short #hBan{width:260px!important;bottom:22px!important}
+html.short #hBanIn{min-height:72px}
+html.short .ban{padding:8px 24px 8px 84px!important}
+html.short .ban b{font-size:15px!important}html.short .ban span{font-size:11px!important}
+html.short #hStage{right:22%!important}
+html.short #hTop{height:50px!important}
+#hMenu{border-radius:0!important;height:auto!important;grid-template-columns:none!important}
+
+#gacha,#dex,#castle,#cRight,#prep,#map,#chap{background:#0a0910!important}
+#gacha{background:radial-gradient(ellipse at 30% 40%,rgba(194,65,107,.12),transparent 60%),#0a0910!important}
+.foot{background:#0a0910!important;border-top:1px solid rgba(243,238,232,.12)!important}
+html .mini{background:#121019!important}
+#cLeft{background-color:#0a0910!important}
+
+/* 히로인 상세: 다크 판타지 */
+#dlg.hl .hlT{border-radius:0!important;background:transparent!important;box-shadow:inset 0 -1px 0 rgba(243,238,232,.12)!important}
+#dlg.hl .hlT b{font-weight:700!important;color:#f3eee8}
+#dlg.hl .hlT.on{background:linear-gradient(90deg,rgba(194,65,107,.22),transparent)!important;box-shadow:inset 3px 0 0 #c2416b,inset 0 -1px 0 rgba(243,238,232,.12)!important}
+#dlg.hl .hlT.on b{color:#fff!important}
 </style>
 </head>
 <body><div id="topTint"></div>
@@ -1521,7 +1653,7 @@ html:not(.port) #cLeft>.cdiv{top:calc(59px)}
   <div id="tBg"></div><div id="tRays"></div><div id="tHer"></div><div id="tDust"></div>
   <div class="logo ttl" aria-label="ASHWARD"><span>A</span><span>S</span><span>H</span><span>W</span><span>A</span><span>R</span><span>D</span></div>
   <div class="sub2">여신의 황혼</div>
-  <p>시험판 · 1~7장 · 수치와 대사는 임시예요 · <span class="bver">판 12.26 22:12</span></p>
+  <p>시험판 · 1~7장 · 수치와 대사는 임시예요 · <span class="bver">판 12.26 22:43</span></p>
   <div id="tProg"></div>
   <div id="tBtns">
     <button class="btn sub" id="bReset">처음부터 다시</button>
@@ -1535,7 +1667,7 @@ html:not(.port) #cLeft>.cdiv{top:calc(59px)}
   <div id="hBg"></div><div id="hGlow"></div>
   <div id="hStage"><div id="hHer" class="art"></div></div><div id="hShade"></div><div id="hSay"></div><div id="hName"></div>
   <div id="hTop">
-    <div id="hLv"><b id="hLvN">Lv 1</b><span>기사단</span></div><span class="bver hv">판 12.26 22:12</span>
+    <div id="hLv"><b id="hLvN">Lv 1</b><span>기사단</span></div><span class="bver hv">판 12.26 22:43</span>
     <span class="sp"></span>
     <div id="hRes" data-res></div>
     <button class="hsm fsb" style="display:none" aria-label="전체 화면">전체 화면</button><button class="hsm snd" aria-label="소리">소리 켬</button>
