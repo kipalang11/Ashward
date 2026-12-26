@@ -78,6 +78,19 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Noto Sa
 .go{height:auto!important;padding-bottom:16px!important}
 .quote{background:rgba(10,9,16,.45);padding:10px 16px 10px 18px}
 .mark{color:rgba(243,238,232,.55)}
+/* 진국님 아이폰 사진: 메뉴·재화 뒤를 확실히 어둡게, 작은 화면에서 일러를 덜 가리게 */
+.cur{padding:8px 16px;background:rgba(10,9,16,.72);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.menu{padding:6px 18px;background:linear-gradient(90deg,rgba(10,9,16,.55),rgba(10,9,16,.82));margin-right:-18px}
+.menu a:first-child{border-top:0}.menu a:last-child{border-bottom:0}
+@media (max-height:620px){
+.art{width:52%;right:20%}
+.cur{gap:12px;font-size:13px;padding:6px 12px}
+.menu{top:calc(58px + env(safe-area-inset-top));padding:2px 14px}.menu a{padding:7px 0;min-width:120px;font-size:13px}
+.go{width:220px;padding:10px 20px 10px 40px!important}.go b{font-size:26px}.go small{font-size:10px;letter-spacing:.18em}
+.news{width:250px;min-height:70px}.news .tx{padding:8px 26px 8px 4px!important}.news span{font-size:11px}
+.hero{top:calc(64px + env(safe-area-inset-top))}
+}
+@media (max-height:400px){.name{font-size:50px}.stars{display:none}.menu a{padding:5px 0}.go b{font-size:22px}}
 </style>
 </head>
 <body>
