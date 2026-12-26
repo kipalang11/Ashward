@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-title" content="ASHWARD">
 <meta name="theme-color" content="#0b0d1a">
-<script>/* 새 판이 올라가면 예전 판을 보여 주지 않고 바로 새로 불러옴 */(function(){var V="20261226113930";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&!sessionStorage.getItem("rl"+t)){sessionStorage.setItem("rl"+t,"1");location.replace(location.pathname+"?v="+t)}}).catch(function(){})}catch(e){}})();</script>
+<script>/* 새 판이 올라가면 예전 판을 보여 주지 않고 바로 새로 불러옴 */(function(){var V="20261226114315";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&!sessionStorage.getItem("rl"+t)){sessionStorage.setItem("rl"+t,"1");location.replace(location.pathname+"?v="+t)}}).catch(function(){})}catch(e){}})();</script>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>ASHWARD 동아시아 장 시험판</title>
 <meta name="claude:search" content="판타지 수집형 게임 ASHWARD의 동아시아 장 시험판. 가로 화면에서 세계지도로 지역을 고르고, 나라를 골라 옆에서 보는 진형 자동전투를 하고, 이기면 세뇌된 히로인을 해방해 기사의 성 명단에 합류시킨다. 기사단 레벨, 유대 선물, 별, 소환석 뽑기가 있고 어두운 보라와 금빛 화면에 일러스트 컷인이 나온다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1464,6 +1464,12 @@ html.short #hStage{top:52px!important}
 html.short #hBan,html.short #hMenu{top:58px}
 html.short #res{top:48px;padding:8px}
 html.short #res .rIn{transform:scale(.74);transform-origin:center}
+
+/* 12-26 진국님 "컷인도 고쳐": 컷인은 띠 아래 전투 영역을 빈틈없이 채움(위아래 검은 띠 없앰) */
+#bat #cut{top:58px}
+html.short #bat #cut{top:48px}
+#bat #cut .lbx{display:none}
+#bat #cut #cutBg{inset:-2px}
 </style>
 </head>
 <body>
@@ -1474,7 +1480,7 @@ html.short #res .rIn{transform:scale(.74);transform-origin:center}
   <div id="tBg"></div><div id="tRays"></div><div id="tHer"></div><div id="tDust"></div>
   <div class="logo ttl" aria-label="ASHWARD"><span>A</span><span>S</span><span>H</span><span>W</span><span>A</span><span>R</span><span>D</span></div>
   <div class="sub2">여신의 황혼</div>
-  <p>시험판 · 1~7장 · 수치와 대사는 임시예요 · <span class="bver">판 12.26 20:38</span></p>
+  <p>시험판 · 1~7장 · 수치와 대사는 임시예요 · <span class="bver">판 12.26 20:41</span></p>
   <div id="tProg"></div>
   <div id="tBtns">
     <button class="btn sub" id="bReset">처음부터 다시</button>
@@ -1488,7 +1494,7 @@ html.short #res .rIn{transform:scale(.74);transform-origin:center}
   <div id="hBg"></div><div id="hGlow"></div>
   <div id="hStage"><div id="hHer" class="art"></div></div><div id="hShade"></div><div id="hSay"></div><div id="hName"></div>
   <div id="hTop">
-    <div id="hLv"><b id="hLvN">Lv 1</b><span>기사단</span></div><span class="bver hv">판 12.26 20:38</span>
+    <div id="hLv"><b id="hLvN">Lv 1</b><span>기사단</span></div><span class="bver hv">판 12.26 20:41</span>
     <span class="sp"></span>
     <div id="hRes" data-res></div>
     <button class="hsm fsb" style="display:none" aria-label="전체 화면">전체 화면</button><button class="hsm snd" aria-label="소리">소리 켬</button>
