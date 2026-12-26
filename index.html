@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="icon/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-title" content="ASHWARD">
-<script>/* 새 판이 올라가면: 처음 열 때는 바로 새로 불러오고, 앱으로 돌아올 때·10분마다 확인해서 "새 판" 띠를 띄움 */(function(){var V="20261226162037",shown=0;function go(t){location.replace(location.pathname+"?v="+t)}function chk(boot){try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;if(boot&&!sessionStorage.getItem("rl"+t)){sessionStorage.setItem("rl"+t,"1");go(t);return}if(shown||!document.body)return;shown=1;var d=document.createElement("div");d.style.cssText="position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483600;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;border-radius:12px;background:#2a1840;border:2px solid #e6c88a;color:#fff4dc;font:15px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.6)";d.innerHTML='<span>새 판이 나왔어요</span><button style="font:600 15px system-ui,sans-serif;padding:7px 14px;border-radius:9px;border:0;background:linear-gradient(#f3d79c,#c99a4e);color:#2a1408">지금 바꾸기</button>';d.querySelector("button").onclick=function(){go(t)};document.body.appendChild(d)}).catch(function(){})}catch(e){}}chk(1);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk(0)});addEventListener("pageshow",function(e){if(e.persisted)chk(0)});setInterval(function(){chk(0)},6e5)})();</script>
+<script>/* 새 판이 올라가면: 처음 열 때는 바로 새로 불러오고, 앱으로 돌아올 때·10분마다 확인해서 "새 판" 띠를 띄움 */(function(){var V="20261226170852",shown=0;function go(t){location.replace(location.pathname+"?v="+t)}function chk(boot){try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;if(boot&&!sessionStorage.getItem("rl"+t)){sessionStorage.setItem("rl"+t,"1");go(t);return}if(shown||!document.body)return;shown=1;var d=document.createElement("div");d.style.cssText="position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483600;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;border-radius:12px;background:#2a1840;border:2px solid #e6c88a;color:#fff4dc;font:15px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.6)";d.innerHTML='<span>새 판이 나왔어요</span><button style="font:600 15px system-ui,sans-serif;padding:7px 14px;border-radius:9px;border:0;background:linear-gradient(#f3d79c,#c99a4e);color:#2a1408">지금 바꾸기</button>';d.querySelector("button").onclick=function(){go(t)};document.body.appendChild(d)}).catch(function(){})}catch(e){}}chk(1);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk(0)});addEventListener("pageshow",function(e){if(e.persisted)chk(0)});setInterval(function(){chk(0)},6e5)})();</script>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#2a1840"><title>ASHWARD 동아시아 장 시험판</title>
 <meta name="claude:search" content="판타지 수집형 게임 ASHWARD의 동아시아 장 시험판. 가로 화면에서 세계지도로 지역을 고르고, 나라를 골라 옆에서 보는 진형 자동전투를 하고, 이기면 세뇌된 히로인을 해방해 기사의 성 명단에 합류시킨다. 기사단 레벨, 유대 선물, 별, 소환석 뽑기가 있고 어두운 보라와 금빛 화면에 일러스트 컷인이 나온다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1716,6 +1716,15 @@ html.port #dlg.hl .hiGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}html
 #upfx.done .ufHint{animation:hiNx 1.6s ease-in-out infinite}
 html.short #upfx h3{font-size:34px;margin:0 0 4px}html.short #upfx .ufStars i{font-size:28px}
 html.short #upfx .ufSt2{margin:8px 0 4px;padding:8px 14px;row-gap:3px}html.short #upfx .ufSt2 span{font-size:14px}html.short #upfx .ufSt2 b{font-size:16px}html.short #upfx .ufSt2 .cnt{font-size:20px}html.short #upfx .ufSt2>div.pw .cnt{font-size:24px}html.short #upfx .ufSt2 .ud{font-size:13px}
+/* 12-27 편성 화면 내 카드: 직업·속성 칩·전투력 / 기사의 성 전투력 */
+#pMe .mini{position:relative}
+#pMe .fJ{position:absolute;left:5px;top:5px;z-index:3;font-size:11px;line-height:1;padding:3px 6px;border-radius:3px;background:rgba(10,5,18,.82);color:#f3e6cc;box-shadow:inset 0 0 0 1px rgba(230,200,138,.4)}
+#pMe .fE{position:absolute!important;right:5px;top:5px;left:auto;z-index:3;font-size:11px}
+#pMe .fPw{position:absolute;right:5px;z-index:3;bottom:calc(var(--pnh,30px) + 5px);font-size:13px;font-weight:800;line-height:1;padding:4px 7px 4px 6px;background:rgba(10,5,18,.85);color:#ffe1a6;box-shadow:inset 0 0 0 1px rgba(232,184,106,.55);clip-path:polygon(5px 0,100% 0,100% 100%,0 100%,0 5px);font-variant-numeric:tabular-nums}
+#pMe .fPw small{display:block;font-size:9px;font-weight:500;letter-spacing:.1em;color:rgba(243,230,204,.7);margin-bottom:2px}
+html.short #pMe .fJ,html.short #pMe .fE{font-size:10px}html.short #pMe .fPw{font-size:11px;padding:3px 5px}html.short #pMe .fPw small{display:none}
+#chips .srt.on{color:#1a0f24!important;background:linear-gradient(90deg,#e8b86a,#ffe1a6)!important;font-weight:700}
+.hc .t{position:relative}.hc .hpw{position:absolute;right:8px;bottom:6px;font-size:12px;font-weight:700;color:#ffe1a6;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 </style>
 </head>
 <body><div id="topTint"></div>
@@ -1726,7 +1735,7 @@ html.short #upfx .ufSt2{margin:8px 0 4px;padding:8px 14px;row-gap:3px}html.short
   <div id="tBg"></div><div id="tRays"></div><div id="tHer"></div><div id="tDust"></div>
   <div class="logo ttl" aria-label="ASHWARD"><span>A</span><span>S</span><span>H</span><span>W</span><span>A</span><span>R</span><span>D</span></div>
   <div class="sub2">여신의 황혼</div>
-  <p>시험판 · 1~8장 · 수치와 대사는 임시예요 · <span class="bver">판 12.27 01:19</span></p>
+  <p>시험판 · 1~8장 · 수치와 대사는 임시예요 · <span class="bver">판 12.27 02:07</span></p>
   <div id="tProg"></div>
   <div id="tBtns">
     <button class="btn sub" id="bReset">처음부터 다시</button>
@@ -1740,7 +1749,7 @@ html.short #upfx .ufSt2{margin:8px 0 4px;padding:8px 14px;row-gap:3px}html.short
   <div id="hBg"></div><div id="hGlow"></div>
   <div id="hStage"><div id="hHer" class="art"></div></div><div id="hShade"></div><div id="hSay"></div><div id="hName"></div>
   <div id="hTop">
-    <div id="hLv"><b id="hLvN">Lv 1</b><span>기사단</span></div><span class="bver hv">판 12.27 01:19</span>
+    <div id="hLv"><b id="hLvN">Lv 1</b><span>기사단</span></div><span class="bver hv">판 12.27 02:07</span>
     <span class="sp"></span>
     <div id="hRes" data-res></div>
     <button class="hsm fsb" style="display:none" aria-label="전체 화면">전체 화면</button><button class="hsm snd" aria-label="소리">소리 켬</button>
@@ -2555,6 +2564,8 @@ function openPrep(p){
   $("pSyn").textContent=synText(S.party)+(jointText(S.party)?" · "+jointText(S.party):"");
   const el=sp.el;
   $("pMe").innerHTML=S.party.map(k=>{const h=BY[k];let adv=null;if(el){const m=elemMul(h.e,el);adv=m>1?["up","▲"]:m<1?["dn","▼"]:null}return '<div class="pslot" data-k="'+esc(k)+'">'+mini(h,0,{lv:S.lv,adv})+'<button class="rowb r'+rowOf(k)+'">'+(rowOf(k)?"뒷줄":"앞줄")+'</button></div>'}).join("");fillMinis($("pMe"));
+  /* 12-27 진국님 "속성과 직업, 전투력을 표현": 내 카드에도 직업·속성 칩과 전투력 */
+  [...$("pMe").children].forEach(sl=>{const k=sl.dataset.k,h=BY[k],m=sl.querySelector(".mini");if(!h||!m)return;m.insertAdjacentHTML("beforeend",'<span class="fJ">'+esc(h.j)+'</span><span class="el e-'+esc(h.e)+' fE">'+esc(h.e)+'</span><span class="fPw"><small>전투력</small>'+pwOf(unitOf(k)).toLocaleString("ko-KR")+'</span>')});
   $("pMe").querySelectorAll(".rowb").forEach(b=>b.onclick=e=>{e.stopPropagation();toggleRow(b.parentNode.dataset.k)});
   {const k=starKey(p),sn=k&&S.stars?S.stars[k]||0:0;$("pStar").innerHTML=k?"별 "+starsTxt(sn)+" · 조건: 승리 · 전원 생존 · 60초 안에 승리"+(sn<3?" (처음 ★3이면 소환석 3)":""):"";}
   {const eL=Math.max(...sp.foes.map(f=>f[1].lv||1)),gp=S.lv-eL;if(gp>0){const [ka,kd]=gapMul(gp);$("pStar").innerHTML+=(($("pStar").innerHTML)?"<br>":"")+"<span style=\"color:#9fe3b0\">레벨 차 보정: 주는 피해 +"+Math.round((ka-1)*100)+"% · 받는 피해 -"+Math.round((1-kd)*100)+"%</span>"}}
@@ -3103,10 +3114,11 @@ function drawCastle(){
   const c=lvCost(S.lv);$("kLvUp").textContent="기사단 Lv"+(S.lv+1)+"로 올리기 · "+c.toLocaleString("ko-KR")+"골드";$("kLvUp").disabled=S.gold<c;
   const nUp=ks.filter(canStar).length;if(filt==="승급"&&!nUp)filt="전체";
   $("chips").innerHTML=["전체","수호","돌격","사격","지원"].map(j=>'<button class="'+(j===filt?"on":"")+'" data-f="'+j+'">'+j+'</button>').join("")+(nUp?'<button class="upc'+(filt==="승급"?" on":"")+'" data-f="승급">★ 승급 가능 '+nUp+'</button>':'')+'<span class="cdiv"></span>'+[["all","모든 지역"],["ea","동아시아"],["sea","동남아·오세아니아"],["eur","유라시아"],["mea","중동·아프리카"],["cee","중·동유럽"],["nor","북유럽"],["weu","서유럽"],["ame","아메리카"],["etc","무소속"]].map(([v,l])=>'<button class="'+(v===filtR?"on":"")+'" data-r="'+v+'">'+l+'</button>').join("")+'<span class="cbr"></span>'+[["all","모든 등급"],["초월","초월"],["전설","전설"],["영웅","영웅"],["일반","일반"]].map(([v,l])=>'<button class="'+(v===filtG?"on":"")+'" data-g="'+v+'">'+l+'</button>').join("")+'<span class="cdiv"></span>'+[["all","모든 속성"],["물","물"],["불","불"],["대지","대지"],["태양","태양"],["달","달"]].map(([v,l])=>'<button class="'+(v===filtE?"on":"")+'" data-e="'+v+'">'+l+'</button>').join("");
-  $("chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.f)filt=b.dataset.f;else if(b.dataset.r)filtR=b.dataset.r;else if(b.dataset.g)filtG=b.dataset.g;else if(b.dataset.e)filtE=b.dataset.e;drawCastle()});
-  const GO={"초월":0,"전설":1,"영웅":2,"일반":3};
-  const list=ks.map(k=>BY[k]).filter(h=>(filt==="전체"||h.j===filt||(filt==="승급"&&canStar(h.k)))&&(filtR==="all"||REGC[h.c]===filtR)&&(filtG==="all"||h.g===filtG)&&(filtE==="all"||h.e===filtE)).sort((a,b)=>(S.party.includes(b.k)-S.party.includes(a.k))||(canStar(b.k)-canStar(a.k))||GO[a.g]-GO[b.g]||S.owned[b.k].star-S.owned[a.k].star);
-  $("grid").innerHTML=list.map(h=>{const o=S.owned[h.k];return '<button class="hc gr-'+esc(h.g)+(S.party.includes(h.k)?" inp":"")+(canStar(h.k)?" canup":"")+'" data-k="'+esc(h.k)+'"><div class="ha'+(awOf(h.k)?" aw"+awOf(h.k):"")+'">'+(canStar(h.k)?'<span class="upb">▲ 승급 가능</span>':'')+(o.pledged?'<span class="lvb">♥ 서약</span>':'')+'</div><div class="t"><b>'+esc(h.n)+'</b><span class="inf"><i class="g g-'+esc(h.g)+'">'+esc(h.g)+'</i><i class="el2 e-'+esc(h.e)+'">'+esc(h.e)+'</i>'+esc(h.j)+'</span><div class="stars">'+stars(o.star)+'</div></div></button>'}).join("");
+  $("chips").insertAdjacentHTML("afterbegin",'<button class="srt'+(S.csort!=="pw"?" on":"")+'" data-s="base">기본 순</button><button class="srt'+(S.csort==="pw"?" on":"")+'" data-s="pw">⚔ 전투력 순</button><span class="cdiv"></span>');
+  $("chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.s){S.csort=b.dataset.s==="pw"?"pw":"";save();drawCastle();return}if(b.dataset.f)filt=b.dataset.f;else if(b.dataset.r)filtR=b.dataset.r;else if(b.dataset.g)filtG=b.dataset.g;else if(b.dataset.e)filtE=b.dataset.e;drawCastle()});
+  const GO={"초월":0,"전설":1,"영웅":2,"일반":3};const PW={};ks.forEach(k=>PW[k]=pwOf(unitOf(k)));const byPw=S.csort==="pw";
+  const list=ks.map(k=>BY[k]).filter(h=>(filt==="전체"||h.j===filt||(filt==="승급"&&canStar(h.k)))&&(filtR==="all"||REGC[h.c]===filtR)&&(filtG==="all"||h.g===filtG)&&(filtE==="all"||h.e===filtE)).sort((a,b)=>byPw?(PW[b.k]-PW[a.k]):((S.party.includes(b.k)-S.party.includes(a.k))||(canStar(b.k)-canStar(a.k))||GO[a.g]-GO[b.g]||S.owned[b.k].star-S.owned[a.k].star));
+  $("grid").innerHTML=list.map(h=>{const o=S.owned[h.k];return '<button class="hc gr-'+esc(h.g)+(S.party.includes(h.k)?" inp":"")+(canStar(h.k)?" canup":"")+'" data-k="'+esc(h.k)+'"><div class="ha'+(awOf(h.k)?" aw"+awOf(h.k):"")+'">'+(canStar(h.k)?'<span class="upb">▲ 승급 가능</span>':'')+(o.pledged?'<span class="lvb">♥ 서약</span>':'')+'</div><div class="t"><b>'+esc(h.n)+'</b><span class="inf"><i class="g g-'+esc(h.g)+'">'+esc(h.g)+'</i><i class="el2 e-'+esc(h.e)+'">'+esc(h.e)+'</i>'+esc(h.j)+'</span><div class="stars">'+stars(o.star)+'</div><span class="hpw">⚔ '+PW[h.k].toLocaleString("ko-KR")+'</span></div></button>'}).join("");
   $("grid").querySelectorAll(".hc").forEach(b=>{art(b.querySelector(".ha"),BY[b.dataset.k],"face");b.onclick=()=>{HNAV=[...$("grid").querySelectorAll(".hc")].map(x=>x.dataset.k);openHero(b.dataset.k)}});if(!list.length)$("grid").innerHTML='<div class="gempty">조건에 맞는 히로인이 없어요. 필터를 바꿔 보세요.</div>';
   drawLobby();res();
 }
