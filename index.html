@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="icon/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-title" content="ASHWARD">
-<script>/* 새 판이 올라가면: 처음 열 때는 바로 새로 불러오고, 앱으로 돌아올 때·10분마다 확인해서 "새 판" 띠를 띄움 */(function(){var V="20261226154533",shown=0;function go(t){location.replace(location.pathname+"?v="+t)}function chk(boot){try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;if(boot&&!sessionStorage.getItem("rl"+t)){sessionStorage.setItem("rl"+t,"1");go(t);return}if(shown||!document.body)return;shown=1;var d=document.createElement("div");d.style.cssText="position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483600;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;border-radius:12px;background:#2a1840;border:2px solid #e6c88a;color:#fff4dc;font:15px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.6)";d.innerHTML='<span>새 판이 나왔어요</span><button style="font:600 15px system-ui,sans-serif;padding:7px 14px;border-radius:9px;border:0;background:linear-gradient(#f3d79c,#c99a4e);color:#2a1408">지금 바꾸기</button>';d.querySelector("button").onclick=function(){go(t)};document.body.appendChild(d)}).catch(function(){})}catch(e){}}chk(1);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk(0)});addEventListener("pageshow",function(e){if(e.persisted)chk(0)});setInterval(function(){chk(0)},6e5)})();</script>
+<script>/* 새 판이 올라가면: 처음 열 때는 바로 새로 불러오고, 앱으로 돌아올 때·10분마다 확인해서 "새 판" 띠를 띄움 */(function(){var V="20261226160840",shown=0;function go(t){location.replace(location.pathname+"?v="+t)}function chk(boot){try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;if(boot&&!sessionStorage.getItem("rl"+t)){sessionStorage.setItem("rl"+t,"1");go(t);return}if(shown||!document.body)return;shown=1;var d=document.createElement("div");d.style.cssText="position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483600;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;border-radius:12px;background:#2a1840;border:2px solid #e6c88a;color:#fff4dc;font:15px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.6)";d.innerHTML='<span>새 판이 나왔어요</span><button style="font:600 15px system-ui,sans-serif;padding:7px 14px;border-radius:9px;border:0;background:linear-gradient(#f3d79c,#c99a4e);color:#2a1408">지금 바꾸기</button>';d.querySelector("button").onclick=function(){go(t)};document.body.appendChild(d)}).catch(function(){})}catch(e){}}chk(1);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk(0)});addEventListener("pageshow",function(e){if(e.persisted)chk(0)});setInterval(function(){chk(0)},6e5)})();</script>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#2a1840"><title>ASHWARD 동아시아 장 시험판</title>
 <meta name="claude:search" content="판타지 수집형 게임 ASHWARD의 동아시아 장 시험판. 가로 화면에서 세계지도로 지역을 고르고, 나라를 골라 옆에서 보는 진형 자동전투를 하고, 이기면 세뇌된 히로인을 해방해 기사의 성 명단에 합류시킨다. 기사단 레벨, 유대 선물, 별, 소환석 뽑기가 있고 어두운 보라와 금빛 화면에 일러스트 컷인이 나온다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1195,7 +1195,7 @@ html.port .brkSt b{font-size:72px}
 @keyframes brkShk{50%{transform:translateX(2px)}}
 .u.brk::before{content:"✦ ✧ ✦";position:absolute;left:50%;right:auto;top:-6%;height:auto;opacity:1;background:none;border-radius:0;transform:translateX(-50%);z-index:4;font-size:20px;color:#ffe08a;text-shadow:0 0 8px #ffcc5c;white-space:nowrap;animation:dizzy 1.1s linear infinite}
 @keyframes dizzy{0%{transform:translateX(-50%) rotate(0) scaleX(1)}50%{transform:translateX(-50%) rotate(8deg) scaleX(-1)}100%{transform:translateX(-50%) rotate(0) scaleX(1)}}
-.u.bar::after{content:"";position:absolute;left:-14%;right:-14%;top:-10%;bottom:8%;z-index:3;pointer-events:none;border-radius:50% 50% 46% 46%;background:repeating-conic-gradient(from 30deg,rgba(255,255,255,.0) 0 26deg,rgba(255,255,255,.22) 26deg 30deg),radial-gradient(ellipse at 50% 45%,transparent 52%,color-mix(in srgb,var(--wk,#9fe8ff) 55%,transparent) 70%,transparent 72%);box-shadow:inset 0 0 22px color-mix(in srgb,var(--wk,#9fe8ff) 70%,transparent),0 0 18px color-mix(in srgb,var(--wk,#9fe8ff) 50%,transparent);animation:barPul 2s ease-in-out infinite}
+.u.barr::after{content:"";position:absolute;left:-14%;right:-14%;top:-10%;bottom:8%;z-index:3;pointer-events:none;border-radius:50% 50% 46% 46%;background:repeating-conic-gradient(from 30deg,rgba(255,255,255,.0) 0 26deg,rgba(255,255,255,.22) 26deg 30deg),radial-gradient(ellipse at 50% 45%,transparent 52%,color-mix(in srgb,var(--wk,#9fe8ff) 55%,transparent) 70%,transparent 72%);box-shadow:inset 0 0 22px color-mix(in srgb,var(--wk,#9fe8ff) 70%,transparent),0 0 18px color-mix(in srgb,var(--wk,#9fe8ff) 50%,transparent);animation:barPul 2s ease-in-out infinite}
 @keyframes barPul{50%{opacity:.7;transform:scale(1.03)}}
 .u.mirr::after{content:"";position:absolute;left:-8%;right:-8%;top:-4%;bottom:10%;z-index:3;pointer-events:none;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(220,200,255,.9),transparent 30%,rgba(255,255,255,.8) 50%,transparent 70%,rgba(200,170,255,.9),transparent);-webkit-mask:radial-gradient(closest-side,transparent 86%,#000 88%);mask:radial-gradient(closest-side,transparent 86%,#000 88%);animation:spin 1.6s linear infinite}
 .u.gimw .art{filter:drop-shadow(0 0 10px #c79bff) drop-shadow(0 0 22px #9a5aff)!important}
@@ -1565,6 +1565,7 @@ html .pin.soon b{background:rgba(10,9,16,.9)!important;color:#ffd9a0!important;b
 html .pin.done b{background:rgba(10,9,16,.9)!important;color:#bdf0cb!important;box-shadow:inset 0 -2px 0 #7fcf98!important}
 /* 전투 위 버튼 */
 html .rb{background:transparent!important;box-shadow:inset 0 0 0 1px rgba(243,238,232,.28)!important}
+html .rb.on svg{fill:#ffd9a0!important;stroke:#ffd9a0!important}
 html .rb.on,html #bMan.on{box-shadow:inset 0 0 0 1px var(--gold)!important;color:#ffd9a0!important}
 #bClk{border-radius:2px!important}
 /* 승리 화면 제목 */
@@ -1649,6 +1650,11 @@ html .mini{background:#121019!important}
 
 /* 그림자 일러(진국님 8장): 장 화면 카드에서 얼굴이 글자에 안 가리게 왼쪽에 */
 html.ui2 #nlist .ncard.shadowc .na,html.ui2 #nlist.dense .ncard.shadowc .na{width:46%!important;right:auto!important;left:0!important;background-size:cover!important;background-position:center 12%!important;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent)}
+/* 12-27 진국님 사진: 상태 칩을 그림 안 아래쪽으로(아래 히로인 직업 표시와 안 겹치게), 글자 밝게 */
+.u .art .bf{position:absolute;left:30%;right:3px;bottom:3px;margin:0;min-height:0;justify-content:flex-end;align-content:flex-end;z-index:4;pointer-events:none}
+.u .art .bf i{font-size:10.5px;font-weight:700;line-height:15px;padding:0 4px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.6)}
+.u .art .bf .g1{background:rgba(18,88,46,.94);color:#d4ffe0;border:1px solid rgba(110,230,150,.8)}
+.u .art .bf .b1{background:rgba(112,20,38,.94);color:#ffd8de;border:1px solid rgba(255,130,150,.8)}
 </style>
 </head>
 <body><div id="topTint"></div>
@@ -1659,7 +1665,7 @@ html.ui2 #nlist .ncard.shadowc .na,html.ui2 #nlist.dense .ncard.shadowc .na{widt
   <div id="tBg"></div><div id="tRays"></div><div id="tHer"></div><div id="tDust"></div>
   <div class="logo ttl" aria-label="ASHWARD"><span>A</span><span>S</span><span>H</span><span>W</span><span>A</span><span>R</span><span>D</span></div>
   <div class="sub2">여신의 황혼</div>
-  <p>시험판 · 1~8장 · 수치와 대사는 임시예요 · <span class="bver">판 12.27 00:43</span></p>
+  <p>시험판 · 1~8장 · 수치와 대사는 임시예요 · <span class="bver">판 12.27 01:04</span></p>
   <div id="tProg"></div>
   <div id="tBtns">
     <button class="btn sub" id="bReset">처음부터 다시</button>
@@ -1673,7 +1679,7 @@ html.ui2 #nlist .ncard.shadowc .na,html.ui2 #nlist.dense .ncard.shadowc .na{widt
   <div id="hBg"></div><div id="hGlow"></div>
   <div id="hStage"><div id="hHer" class="art"></div></div><div id="hShade"></div><div id="hSay"></div><div id="hName"></div>
   <div id="hTop">
-    <div id="hLv"><b id="hLvN">Lv 1</b><span>기사단</span></div><span class="bver hv">판 12.27 00:43</span>
+    <div id="hLv"><b id="hLvN">Lv 1</b><span>기사단</span></div><span class="bver hv">판 12.27 01:04</span>
     <span class="sp"></span>
     <div id="hRes" data-res></div>
     <button class="hsm fsb" style="display:none" aria-label="전체 화면">전체 화면</button><button class="hsm snd" aria-label="소리">소리 켬</button>
@@ -2566,7 +2572,7 @@ function startBattle(){
     const isMe=u.side==="me";
     placeU(d,u,solo);
     const aw=isMe?awOf(u.h.k):0;
-    d.innerHTML='<div class="art'+(u.side==="en"?" corr aura":"")+(aw?" aw"+aw:"")+'" style="animation-delay:-'+(Math.random()*3).toFixed(2)+'s"><span class="jb">'+esc(u.h.j)+'</span><span class="el e-'+esc(u.h.e)+'">'+esc(u.h.e)+'</span><span class="lvb">Lv'+Math.max(1,Math.round(u.lv))+'</span></div><div class="nm">'+(u.boss?"★ ":"")+(isMe&&S.owned[u.h.k]&&S.owned[u.h.k].pledged?"♥ ":"")+esc(u.h.n)+'</div><div class="hpb"><i></i></div><div class="enb"><i></i></div><div class="bf"></div>';
+    d.innerHTML='<div class="art'+(u.side==="en"?" corr aura":"")+(aw?" aw"+aw:"")+'" style="animation-delay:-'+(Math.random()*3).toFixed(2)+'s"><span class="jb">'+esc(u.h.j)+'</span><span class="el e-'+esc(u.h.e)+'">'+esc(u.h.e)+'</span><span class="lvb">Lv'+Math.max(1,Math.round(u.lv))+'</span><div class="bf"></div></div><div class="nm">'+(u.boss?"★ ":"")+(isMe&&S.owned[u.h.k]&&S.owned[u.h.k].pledged?"♥ ":"")+esc(u.h.n)+'</div><div class="hpb"><i></i></div><div class="enb"><i></i></div>';
     F.appendChild(d);const a=d.querySelector(".art");
     if(sdOf(u.h)){d.classList.add("sd");if(!SDS[u.h.k]){d.classList.add("foe");d.style.setProperty("--fe",ECOL[u.h.e]||"#b05aff")}a.classList.add("art");const si=document.createElement("i");si.className="sdi";si.style.backgroundImage='url("'+sdOf(u.h)+'")';si.style.animationDelay="-"+(Math.random()*1.2).toFixed(2)+"s";a.prepend(si);if(u.side==="en")a.classList.add("dark")}
     else if(CUTF[u.h.k]){d.classList.add("sd","co");const si=document.createElement("i");si.className="sdi coi";si.style.backgroundImage='url("cut/'+u.h.k+'.webp")';coPos(si,u.h.k);si.style.animationDelay="-"+(Math.random()*1.2).toFixed(2)+"s";a.prepend(si);if(u.side==="en")a.classList.add("dark")}
@@ -2591,7 +2597,7 @@ function placeU(d,u,solo){
   d.style.left=(isMe?(u.row===0?27:10):(u.row===0?63:80))+"%";d.style.top=ys[u.slot]+"%";
 }
 const FXL={atkUp:["공↑",1],defUp:["방↑",1],spdUp:["속↑",1],taunt:["도발",1],reflect:["반사",1],regen:["재생",1],burn:["화상",0],stun:["기절",0],defDn:["방↓",0],slow:["둔화",0],atkDn:["공↓",0]};
-function sync(){bossSync();for(const id in UE){const o=UE[id],u=o.u;o.hp.style.width=(u.hp/u.max*100)+"%";o.en.style.width=u.en+"%";o.d.classList.toggle("full",u.en>=100);o.d.classList.toggle("man",!!(B&&B.manual&&u.side==="me"&&u.en>=100&&u.alive));o.d.classList.toggle("dead",!u.alive);o.d.classList.toggle("shd",u.shield>0);if(u.bmax){o.d.classList.toggle("bar",u.bar>0);o.d.classList.toggle("brk",u.broke>0);o.d.classList.toggle("mirr",u.fx.some(f=>f.k==="reflect"))}o.d.classList.toggle("bup",u.alive&&u.fx.some(f=>FXL[f.k]&&FXL[f.k][1]));o.d.classList.toggle("bdn",u.alive&&u.fx.some(f=>FXL[f.k]&&!FXL[f.k][1]));
+function sync(){bossSync();for(const id in UE){const o=UE[id],u=o.u;o.hp.style.width=(u.hp/u.max*100)+"%";o.en.style.width=u.en+"%";o.d.classList.toggle("full",u.en>=100);o.d.classList.toggle("man",!!(B&&B.manual&&u.side==="me"&&u.en>=100&&u.alive));o.d.classList.toggle("dead",!u.alive);o.d.classList.toggle("shd",u.shield>0);if(u.bmax){o.d.classList.toggle("barr",u.bar>0);o.d.classList.toggle("brk",u.broke>0);o.d.classList.toggle("mirr",u.fx.some(f=>f.k==="reflect"))}o.d.classList.toggle("bup",u.alive&&u.fx.some(f=>FXL[f.k]&&FXL[f.k][1]));o.d.classList.toggle("bdn",u.alive&&u.fx.some(f=>FXL[f.k]&&!FXL[f.k][1]));
   const ks=[...new Set(u.fx.map(f=>f.k))];if(u.shield>0)ks.unshift("shield");const str=ks.join(",");
   if(str!==o.bs){o.bs=str;o.bf.innerHTML=ks.slice(0,4).map(k=>k==="shield"?'<i class="g1">막</i>':'<i class="'+(FXL[k][1]?"g1":"b1")+'">'+FXL[k][0]+'</i>').join("")}}}
 function tapUlt(u){if(!B||B.over||!B.manual||!u.alive||u.en<100)return;if(busy){u.req=true;return}const ev=forceUlt(B,u);if(ev.length){show(ev);sync();if(B.over)endSoon()}}
