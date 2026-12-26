@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="icon/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-title" content="ASHWARD">
-<script>/* 새 판이 올라가면 예전 판을 보여 주지 않고 바로 새로 불러옴 */(function(){var V="20261226125630";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&!sessionStorage.getItem("rl"+t)){sessionStorage.setItem("rl"+t,"1");location.replace(location.pathname+"?v="+t)}}).catch(function(){})}catch(e){}})();</script>
+<script>/* 새 판이 올라가면 예전 판을 보여 주지 않고 바로 새로 불러옴 */(function(){var V="20261226131403";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&!sessionStorage.getItem("rl"+t)){sessionStorage.setItem("rl"+t,"1");location.replace(location.pathname+"?v="+t)}}).catch(function(){})}catch(e){}})();</script>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#2a1840"><title>ASHWARD 동아시아 장 시험판</title>
 <meta name="claude:search" content="판타지 수집형 게임 ASHWARD의 동아시아 장 시험판. 가로 화면에서 세계지도로 지역을 고르고, 나라를 골라 옆에서 보는 진형 자동전투를 하고, 이기면 세뇌된 히로인을 해방해 기사의 성 명단에 합류시킨다. 기사단 레벨, 유대 선물, 별, 소환석 뽑기가 있고 어두운 보라와 금빛 화면에 일러스트 컷인이 나온다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1489,6 +1489,28 @@ html.short #cLeft>.cdiv{top:49px}
 
 /* 12-26 진국님 홈 화면 앱 사진: 아이패드가 맨 위(시간·배터리 줄)에 검게 번지는 막을 깔지 않도록, 화면 맨 위에 띠와 같은 단색 고정 줄을 둠(아이패드는 이 색으로 위쪽을 칠함) */
 #topTint{position:fixed;left:0;right:0;top:0;height:max(env(safe-area-inset-top),2px);background:#2a1840;z-index:2147483000;pointer-events:none}
+
+/* 12-26 진국님 "아이폰도 풀 스크린이 안되네": 게임 배경은 화면 끝(노치·홈 막대 자리)까지, 버튼·글자는 안전 영역 안에 */
+#app{--st:0px;--sb:0px;--sl:0px;--sr:0px;background:#120a1d}
+#app>.scr,#scene,#dexv,#misp,#stl,#upfx,#story,#summon,#rates,#dlg,#load,#toast{border-style:solid;border-color:transparent;border-width:var(--st) var(--sr) var(--sb) var(--sl);box-sizing:border-box}
+.scr>.bar::before,#hTop::before,#cLeft>.bar::before,#cRight>.bar::before{content:"";position:absolute;z-index:-1;top:calc(-1*var(--st));bottom:-3px;left:calc(-1*var(--sl));right:calc(-1*var(--sr));background:#2a1840;border-bottom:3px solid #e6c88a;pointer-events:none}
+#bat .bar.bbar::before,#map .bar::before{top:calc(-1*var(--st))}
+#cLeft>.bar::before{right:0}
+#cRight>.bar::before{left:0}
+#chap #chNote{position:relative}
+#chap #chNote::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(-1*var(--sl));right:calc(-1*var(--sr));background:inherit;pointer-events:none}
+#topTint{display:none}
+html:not(.port) #cLeft{margin-left:calc(-1*var(--sl));padding-left:var(--sl);width:calc(31% + var(--sl));margin-bottom:calc(-1*var(--sb));padding-bottom:var(--sb);box-sizing:border-box}
+html:not(.port) #cLeft>.cdiv{top:calc(59px)}
+#bat #field{overflow:visible;clip-path:inset(0 calc(-1*var(--sr)) calc(-1*var(--sb)) calc(-1*var(--sl)))}
+#fbg{top:-10px;left:calc(-10px - var(--sl));right:calc(-10px - var(--sr));bottom:calc(-10px - var(--sb))}
+#title,#home,#bat{overflow:visible!important}
+#tBg{top:calc(-6% - var(--st));bottom:calc(-6% - var(--sb));left:calc(-6% - var(--sl));right:calc(-6% - var(--sr))}
+#title::after,#hShade{top:calc(-1*var(--st));bottom:calc(-1*var(--sb));left:calc(-1*var(--sl));right:calc(-1*var(--sr))}
+#hBg{top:calc(-40px - var(--st));bottom:calc(-40px - var(--sb));left:calc(-40px - var(--sl));right:calc(-40px - var(--sr))}
+/* 홈 카드: 넘어갈 때 두 장 글자가 겹치지 않게(앞 장이 먼저 사라진 뒤 새 장) */
+.ban{transition:opacity .22s!important}
+.ban.on{transition:opacity .3s .22s!important}
 </style>
 </head>
 <body><div id="topTint"></div>
@@ -1499,7 +1521,7 @@ html.short #cLeft>.cdiv{top:49px}
   <div id="tBg"></div><div id="tRays"></div><div id="tHer"></div><div id="tDust"></div>
   <div class="logo ttl" aria-label="ASHWARD"><span>A</span><span>S</span><span>H</span><span>W</span><span>A</span><span>R</span><span>D</span></div>
   <div class="sub2">여신의 황혼</div>
-  <p>시험판 · 1~7장 · 수치와 대사는 임시예요 · <span class="bver">판 12.26 21:55</span></p>
+  <p>시험판 · 1~7장 · 수치와 대사는 임시예요 · <span class="bver">판 12.26 22:12</span></p>
   <div id="tProg"></div>
   <div id="tBtns">
     <button class="btn sub" id="bReset">처음부터 다시</button>
@@ -1513,7 +1535,7 @@ html.short #cLeft>.cdiv{top:49px}
   <div id="hBg"></div><div id="hGlow"></div>
   <div id="hStage"><div id="hHer" class="art"></div></div><div id="hShade"></div><div id="hSay"></div><div id="hName"></div>
   <div id="hTop">
-    <div id="hLv"><b id="hLvN">Lv 1</b><span>기사단</span></div><span class="bver hv">판 12.26 21:55</span>
+    <div id="hLv"><b id="hLvN">Lv 1</b><span>기사단</span></div><span class="bver hv">판 12.26 22:12</span>
     <span class="sp"></span>
     <div id="hRes" data-res></div>
     <button class="hsm fsb" style="display:none" aria-label="전체 화면">전체 화면</button><button class="hsm snd" aria-label="소리">소리 켬</button>
@@ -2542,7 +2564,7 @@ function cutSfx(e,stage){if(!S||!S.sound||!ac())return;const t=AC.currentTime;
 let CUTSKIP=null;
 const FACE={"irlgoddess":[0.518, 0.187],"irlguard":[0.475, 0.231],"prtarmy2":[0.512, 0.19],"nldarmy2":[0.501, 0.182],"espmoonq":[0.51, 0.3],"espinsp":[0.503, 0.214],"espmaid":[0.507, 0.242],"espdancer":[0.482, 0.149],"itamoonq":[0.52, 0.29],"itaoff1":[0.5, 0.13],"fraprincess":[0.525, 0.162],"fragoddess":[0.496, 0.167],"frasci":[0.476, 0.202],"fraassassin":[0.4, 0.12],"fraair":[0.537, 0.15],"gbrarmy2":[0.497, 0.197],"airship11gbr":[0.537, 0.158],"airgbrv2":[0.546, 0.16],"islprincess":[0.52, 0.181],"islair":[0.534, 0.148],"isldancer":[0.478, 0.166],"islshield":[0.48, 0.14],"finillus":[0.454, 0.18],"fininsp":[0.498, 0.218],"finshield":[0.505, 0.138],"norillus":[0.44, 0.18],"norshield":[0.488, 0.133],"dnkarmy2":[0.499, 0.174],"dnkoff1":[0.48, 0.25],"sweprincess":[0.525, 0.18],"swenoble":[0.458, 0.199],"grcillus":[0.49, 0.172],"rouillus":[0.539, 0.173],"roushield":[0.507, 0.162],"hunarmy2":[0.505, 0.199],"hundancer":[0.543, 0.17],"czeillus":[0.538, 0.194],"polarmy2":[0.507, 0.189],"polgoddess":[0.66, 0.157],"autprincess":[0.519, 0.198],"autsci":[0.451, 0.208],"autarty":[0.626, 0.258],"deuprincess":[0.518, 0.141],"deuarty":[0.539, 0.231],"airkorv2":[0.536,0.171],"airlbnv4":[0.53,0.175],"airship15jpn":[0.51,0.121],"ausillus":[0.556,0.161],"ausmaid":[0.493,0.188],"ausshield":[0.488,0.136],"chnarty":[0.45,0.22],"chnmaid":[0.48,0.225],"chnmoonq":[0.519,0.357],"chnprincess":[0.649,0.222],"egyarty":[0.439,0.209],"egyillus":[0.526,0.164],"egymaid":[0.488,0.285],"geogoddess":[0.59,0.152],"idninsp":[0.504,0.214],"irnarty":[0.458,0.234],"irninsp":[0.499,0.204],"irnnoble":[0.499,0.19],"jpngoddess":[0.533,0.17],"jpnprincess":[0.543,0.137],"kazarmy2":[0.499,0.169],"kaznoble":[0.536,0.192],"korguard":[0.471,0.226],"kormaid":[0.503,0.205],"korprincess":[0.51,0.175],"korshield":[0.42,0.155],"lady021":[0.575,0.151],"lady045":[0.522,0.127],"lady060":[0.554,0.154],"lady083":[0.517,0.157],"lady088":[0.54,0.204],"lbnarmy2":[0.44,0.225],"marguard":[0.478,0.198],"marmaid":[0.503,0.212],"mngguard":[0.478,0.245],"mngprincess":[0.512,0.19],"mysillus":[0.604,0.204],"mysnavy":[0.588,0.155],"nplprincess":[0.521,0.186],"nplshield":[0.488,0.148],"nzlillus":[0.489,0.169],"nzlmaid":[0.512,0.184],"phlguard":[0.48,0.195],"phlmoonq":[0.504,0.351],"rusillus":[0.414,0.183],"rusmaid":[0.496,0.206],"russci":[0.488,0.186],"russhield":[0.489,0.152],"sauprincess":[0.569,0.144],"thaair":[0.54,0.171],"thagoddess":[0.535,0.175],"thaprincess":[0.503,0.202],"turarty":[0.461,0.22],"turguard":[0.456,0.221],"turmaid":[0.507,0.196],"ukrillus":[0.453,0.184],"ukrnavy":[0.558,0.155],"uzbarmy2":[0.504,0.17],"vnmarty":[0.41,0.222],"vnmprincess":[0.515,0.18],"warrior043":[0.583,0.133],"warrior111":[0.524,0.148],"warrior134":[0.474,0.19],"warrior152":[0.532,0.175],"zafmoonq":[0.514,0.343]};
 /* 컷인 일러를 얼굴 위치에 맞춰 둠: 얼굴이 위 검은 띠 아래, 화면 30% 높이에 오게 */
-function faceFit(el,h){const f=FACE[h.k]||[.5,.12],Hc=$("app").clientHeight||768,ah=Hc*(MODE==="port"?.9:1.12);el.style.top=Math.round(Hc*(MODE==="port"?.27:.3)-f[1]*ah)+"px";el.style.bottom="auto";el.style.transformOrigin=(f[0]*100).toFixed(1)+"% "+(f[1]*100).toFixed(1)+"%"}
+function faceFit(el,h){const f=FACE[h.k]||[.5,.12],Hc=APPH||$("app").clientHeight||768,ah=Hc*(MODE==="port"?.9:1.12);el.style.top=Math.round(Hc*(MODE==="port"?.27:.3)-f[1]*ah)+"px";el.style.bottom="auto";el.style.transformOrigin=(f[0]*100).toFixed(1)+"% "+(f[1]*100).toFixed(1)+"%"}
 /* 히로인 상세 화면 '컷인 보기': 전투 없이 필살기 컷인만 재생 */
 async function previewCut(k,q,ov){const h=BY[k],c=$("cut");if(!h||c.classList.contains("on"))return;const home=c.parentNode;
   $("app").appendChild(c);c.classList.add("pv");ac();
@@ -2558,7 +2580,7 @@ function cutPlay(c,opt){return new Promise(r=>{const T=[];let done=0;const end=(
   at(eye+s(650),()=>{opt.snd&&cutSfx(opt.e,2)});
   at(tot,end)})}
 function eyeStrip(h,side,wi,ei){const w=$(wi||"cutEye"),e=$(ei||"cutE");if(!w||!e)return;e.className="art";e.removeAttribute("style");art(e,h,"full");if(side==="en")e.classList.add("dark","corr");
-  const f=FACE[h.k]||[.5,.12];atlasRatio(h.a).then(r=>{if(!r)return;const W=w.clientWidth||$("app").clientWidth||1024,H=w.clientHeight||Math.round(($("app").clientHeight||768)*.2),ew=W*1.1,eh=ew*r;e.style.cssText+=";position:absolute;width:"+ew+"px;height:"+eh+"px;left:"+Math.round(Math.min(0,Math.max(W-ew,W/2-f[0]*ew)))+"px;top:"+Math.round(H/2-f[1]*eh)+"px;aspect-ratio:auto"})}
+  const f=FACE[h.k]||[.5,.12];atlasRatio(h.a).then(r=>{if(!r)return;const W=w.clientWidth||APPW||$("app").clientWidth||1024,H=w.clientHeight||APPH||Math.round(($("app").clientHeight||768)*.2),ew=W*1.1,eh=ew*r;e.style.cssText+=";position:absolute;width:"+ew+"px;height:"+eh+"px;left:"+Math.round(Math.min(0,Math.max(W-ew,W/2-f[0]*ew)))+"px;top:"+Math.round(H/2-f[1]*eh)+"px;aspect-ratio:auto"})}
 function cutin(u){
   const c=$("cut");c.classList.remove("joint");c.classList.toggle("foe",u.side==="en");c.style.setProperty("--ec",ECOL[u.h.e]||"#ffd27a");
   const a=$("cutA");a.className="art";a.removeAttribute("style");a.innerHTML="";
@@ -2752,7 +2774,7 @@ function nextSlide(){
   const s=ST.sl[ST.i],bg=$("stBg"),fx=$("stFx"),hr=$("stHer");
   bg.className="";bg.removeAttribute("style");
   {/* 그림 비율 유지: 화면과 비율 차이가 크면 원래 비율로 가운데 두고 남는 곳은 흐린 그림으로 채움 */
-   const isMap=s.bg==="map",src=isMap?BG.map:BG.castle,ia=isMap?16/9:9/16,A=$("app"),sa=A.clientWidth/A.clientHeight,crop=1-Math.min(ia,sa)/Math.max(ia,sa);
+   const isMap=s.bg==="map",src=isMap?BG.map:BG.castle,ia=isMap?16/9:9/16,A=$("app"),sa=(APPW||A.clientWidth)/(APPH||A.clientHeight),crop=1-Math.min(ia,sa)/Math.max(ia,sa);
    const pos=s.bg==="glass"?"50% 8%":s.fx==="east"?"85% 30%":s.fx==="south"?"80% 72%":"center";
    bg.style.setProperty("--im",'url("'+src+'")');
    if(crop>.3)bg.classList.add("fitc");else{bg.style.backgroundImage='url("'+src+'")';bg.style.backgroundSize="cover";bg.style.backgroundPosition=pos}
@@ -3366,13 +3388,15 @@ function uiOn(){return true}
 function applyUi(){document.documentElement.classList.toggle("ui2",uiOn());}
 /* 가로형 고정: 세로로 들면 돌려 달라는 안내를 띄우고 전투는 멈춤. 세로용 배치는 쓰지 않음 */
 let ROT=false;
+var APPW=0,APPH=0;
 function fit(){const p=getComputedStyle($("probe")),pl=parseFloat(p.paddingLeft)||0,pr=parseFloat(p.paddingRight)||0,pt=parseFloat(p.paddingTop)||0,pb=parseFloat(p.paddingBottom)||0;
   const w=Math.max(200,innerWidth-pl-pr),h=Math.max(200,innerHeight-pt-pb),rot=h>w,was=ROT;ROT=rot;
   const r=$("rot");if(r){r.classList.toggle("on",rot);const bt=$("rotBat");if(bt)bt.style.display=(cur==="bat"&&B&&!B.over)?"":"none"}
   if(rot&&MODE==="land")return;
   const m="land",W=1024,H=rot?768:Math.round(W*h/w);SCALE=rot?w/W:w/W;
-  const a=$("app");a.style.width=W+"px";a.style.height=H+"px";
-a.style.left=pl+"px";a.style.top=pt+"px";a.style.transform="scale("+SCALE+")";sdCrisp(SCALE);
+  const a=$("app"),fw=Math.round(innerWidth/SCALE),fh=Math.round(innerHeight/SCALE),q=v=>Math.round(v/SCALE)+"px";APPW=W;APPH=H;
+  a.style.width=fw+"px";a.style.height=fh+"px";a.style.left="0px";a.style.top="0px";a.style.transform="scale("+SCALE+")";
+  a.style.setProperty("--st",q(pt));a.style.setProperty("--sb",q(pb));a.style.setProperty("--sl",q(pl));a.style.setProperty("--sr",q(pr));sdCrisp(SCALE);
   const ch=m!==MODE||(was&&!rot);MODE=m;document.documentElement.className=m+(SCALE<.9?" ph":"")+(H<560?" short":"");applyUi();
   if(ch&&S){if(ST||SM){}else if(cur==="bat"&&B){const solo=B.u.filter(v=>v.side==="en").length===1;for(const id in UE)placeU(UE[id].d,UE[id].u,solo)}else if(["map","chap","castle","gacha","dex"].includes(cur))go(cur)}}
 addEventListener("resize",fit);addEventListener("orientationchange",()=>setTimeout(fit,250));
