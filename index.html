@@ -1385,6 +1385,41 @@ html.ph #dlg.hl{--hz:1.12;padding:8px 10px;gap:6px}
 #dlg.hl .hlFoot>.dbar.hlBtns{flex:0 0 auto;display:flex;gap:6px;padding:6px 8px}
 #dlg.hl .hlBtns .btn{flex:none!important;min-width:calc(74px*var(--hz));min-height:0;height:100%;font-size:calc(14px*var(--hz));padding:0 10px}
 #dlg.hl.slL .hlTop{animation:dslL .28s ease-out}#dlg.hl.slR .hlTop{animation:dslR .28s ease-out}
+
+/* 12-26 진국님 "상단 줄 개선·경계 뚜렷하게": 전투 상단 줄은 진한 띠로 분리, 전투판은 그 아래에서 시작해 숫자가 줄을 넘지 않음 */
+#bat .bar.bbar{position:absolute;left:0;right:0;top:0;height:52px;z-index:40;gap:8px;padding:0 12px 0 16px;background:linear-gradient(#1b0f2a,#120a1d);border-bottom:2px solid rgba(230,200,138,.75);box-shadow:0 1px 0 #05020a,0 6px 14px rgba(0,0,0,.55)}
+#bat .bar.bbar::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:4px;background:linear-gradient(90deg,transparent,rgba(230,200,138,.35) 20%,rgba(230,200,138,.35) 80%,transparent);pointer-events:none}
+#bat #field,#bat.hasBoss #field,html.port #bat.hasBoss #field{top:58px}
+#bat #warnB,#bat.hasBoss #warnB{top:70px}
+#bT{font-size:17px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%;letter-spacing:.04em}
+.bclk{font-size:13px;color:#ffe7a6;padding:3px 10px;border-radius:99px;background:rgba(255,215,120,.1);box-shadow:inset 0 0 0 1px rgba(230,200,138,.45);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bclk:empty{display:none}.bclk.late{color:#a99bb8;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);background:none}
+.bclk.hurry{color:#ffb0a0;box-shadow:inset 0 0 0 1px rgba(255,140,120,.6)}
+.rb{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;position:relative;padding:0;font-size:12px;font-weight:800;letter-spacing:.02em;color:#f3e6cc;background:radial-gradient(circle at 50% 35%,rgba(80,54,108,.9),rgba(26,15,40,.95));box-shadow:inset 0 0 0 1.5px rgba(230,200,138,.6),0 2px 6px rgba(0,0,0,.5)}
+.rb svg{width:20px;height:20px;fill:#f3e6cc;stroke:#f3e6cc;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rb.on{color:#1a0f24;background:radial-gradient(circle at 50% 35%,#fff3c4,#e6c88a);box-shadow:inset 0 0 0 1.5px #fff6dc,0 0 10px rgba(255,215,120,.5)}
+.rb.on svg{fill:#1a0f24;stroke:#1a0f24}
+.rb em{position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);font-style:normal;font-size:9px;line-height:1;padding:2px 4px;border-radius:6px;background:#120a1d;color:#e6c88a;box-shadow:inset 0 0 0 1px rgba(230,200,138,.6);white-space:nowrap}
+.rb .i-off{display:none}.rb.snd.off .i-on{display:none}.rb.snd.off .i-off{display:block}.rb.snd.off{opacity:.7}
+.rb.rbP{margin-left:6px}
+.rb:active{transform:scale(.92)}
+#pauseM{position:absolute;inset:0;z-index:60;display:none;place-items:center;background:rgba(6,3,12,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#pauseM.on{display:grid}
+#pauseM .pm{min-width:260px;padding:22px 26px;text-align:center;background:linear-gradient(#22132f,#140b20);box-shadow:inset 0 0 0 1px rgba(230,200,138,.6),0 10px 30px rgba(0,0,0,.6);border-radius:4px;display:flex;flex-direction:column;gap:10px}
+#pauseM h3{margin:0;font-family:"Gowun Batang",serif;font-size:22px;letter-spacing:.1em;color:#f3e6cc}
+#pauseM p{margin:0 0 6px;font-size:13px;color:var(--mute)}
+#pauseM .btn{min-height:44px}
+#pauseM #pmQuit{background:linear-gradient(rgba(62,40,84,.75),rgba(22,13,34,.88));color:#f3e6cc;box-shadow:inset 0 0 0 1px rgba(230,200,138,.45)}
+
+/* 낮은 화면(Claude 앱 안 등): 상단 줄을 조금 얇게 해 전투판 높이를 지킴 */
+html.short #bat .bar.bbar{height:44px}
+html.short #bat #field,html.short #bat.hasBoss #field{top:48px}
+html.short .rb{width:34px;height:34px;font-size:11px}html.short .rb svg{width:17px;height:17px}
+html.short #bT{font-size:15px}
+/* 12-26 진국님 "상단에 블러": 장 화면 상단 줄과 안내 줄을 진한 띠로 묶어 지도 배경이 비치지 않게 */
+#chap .bar{background:linear-gradient(#1b0f2a,#150c21);border-bottom:0;box-shadow:none;z-index:6}
+#chap #chNote{margin:0;padding:6px 16px 8px;background:#150c21;border-bottom:2px solid rgba(230,200,138,.75);box-shadow:0 1px 0 #05020a,0 6px 14px rgba(0,0,0,.55);z-index:5;color:rgba(255,240,220,.82)}
+
 </style>
 </head>
 <body>
@@ -1450,7 +1485,7 @@ html.ph #dlg.hl{--hz:1.12;padding:8px 10px;gap:6px}
 
 <section class="scr" id="bat">
   <div id="field"><div id="fbg"></div><div class="flash" id="flash"></div></div>
-  <div class="bar"><h2 id="bT" style="font-size:17px"></h2><span class="tag">임시 수치</span><span class="sp"></span><button class="ico snd">소리 켬</button><button class="ico" id="bMan">필살 자동</button><button class="ico" id="bSpd">1배속</button><button class="ico" id="bCut">컷인 전부</button><button class="ico" id="bSkip" style="display:none">건너뛰기</button><button class="ico" id="bQuit">나가기</button></div>
+  <div class="bar bbar"><h2 id="bT"></h2><span id="bClk" class="bclk"></span><span class="sp"></span><button class="rb snd" aria-label="소리"><svg viewBox="0 0 24 24" class="i-on"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none"/></svg><svg viewBox="0 0 24 24" class="i-off"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none"/></svg></button><button class="rb" id="bMan" aria-label="필살 자동·수동">AUTO</button><button class="rb" id="bSpd" aria-label="배속">×1</button><button class="rb" id="bCut" aria-label="컷인"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1.5" fill="none"/><path d="M13.5 7.5l-4 5h3l-1.5 4 4-5.5h-3z"/></svg><em id="bCutT">전부</em></button><button class="rb" id="bSkip" style="display:none" aria-label="건너뛰기"><svg viewBox="0 0 24 24"><path d="M5 6l7 6-7 6zM12 6l7 6-7 6z"/><path d="M20 6v12" fill="none"/></svg></button><button class="rb rbP" id="bQuit" aria-label="일시정지"><svg viewBox="0 0 24 24"><path d="M8 6v12M16 6v12" fill="none" stroke-width="3"/></svg></button></div><div id="pauseM"><div class="pm"><h3>일시정지</h3><p id="pmT"></p><button class="btn gold" id="pmGo">계속하기</button><button class="btn" id="pmQuit">나가기</button></div></div>
   <div id="bossHud"></div><div id="hud"><span id="blog">전투 준비</span></div><div id="warnB"></div>
   <div id="cut"><div id="cutBg"></div><i class="lbx t"></i><i class="lbx b"></i><div class="band"></div><div class="beam"></div><div class="spd"></div><div id="cutEye"><div class="art" id="cutE"></div></div><div id="cutEye2"><div class="art" id="cutE2"></div></div><div class="jn"><b id="cutJA"></b><b id="cutJB"></b></div><i class="cfl"></i><div class="art" id="cutA"></div><div class="art" id="cutB" style="display:none"></div><div class="cap"><small id="cutN"></small><b id="cutS"></b></div></div>
   <div id="res"></div>
@@ -2227,12 +2262,21 @@ $("pGo").onclick=()=>startBattle();
 
 /* ---------- 전투 ---------- */
 let B=null,spd=1,raf=0,last=0,busy=0,UE={};
-$("bSpd").onclick=()=>{spd=spd===1?2:spd===2?3:1;S.spd=spd;save();$("bSpd").textContent=spd+"배속"};
-function cutTxt(){$("bCut").textContent=S.cutShort?"컷인 짧게":"컷인 전부";$("bCut").classList.toggle("on",!!S.cutShort)}
+$("bSpd").onclick=()=>{spd=spd===1?2:spd===2?3:1;S.spd=spd;save();spdTxt();toast(spd+"배속")};
+function spdTxt(){$("bSpd").textContent="×"+spd;$("bSpd").classList.toggle("on",spd>1)}
+function cutTxt(){$("bCutT").textContent=S.cutShort?"짧게":"전부";$("bCut").classList.toggle("on",!!S.cutShort)}
 $("bCut").onclick=()=>{S.cutShort=!S.cutShort;save();cutTxt();toast(S.cutShort?"필살 컷인을 히로인마다 전투에서 처음 한 번만 길게 보여 줘요":"필살 컷인을 매번 길게 보여 줘요")};
 function cleared(p){if(!p)return false;if(p.kind==="nat")return (S.stage[p.t.c]||0)>p.st||(p.st===2&&!!S.freed[p.t.c]);if(p.kind==="shadow")return !!S.shd[CH[p.ch||"ea"].id];return false}
 $("bSkip").onclick=()=>{if(!B||B.over||B.ending)return;busy=1;$("cut").classList.remove("on");let n=0;while(!B.over&&n<40000){step(B,.05);n++}busy=0;sync();if(B.over)endSoon()};
-$("bQuit").onclick=()=>{endLoop();go("chap")};
+/* 일시정지: 나가기를 바로 누르지 않게 메뉴로 */
+let PAUSED=false;function pauseOn(v){PAUSED=v;$("pauseM").classList.toggle("on",v);if(v&&B)$("pmT").textContent=$("bT").textContent+" · "+Math.round(B.t)+"초 지남"}
+$("bQuit").onclick=()=>{if(!B||B.over)return;pauseOn(true)};
+$("pmGo").onclick=()=>pauseOn(false);
+$("pmQuit").onclick=()=>{pauseOn(false);endLoop();go("chap")};
+function shortTitle(t){return String(t).replace(/ · 3단계 보스 · /," · ").replace(/ · [12]단계 /," · ")}
+/* 별 3개 시계: 60초 안에 이기면 ★3 */
+function clkSync(){const c=$("bClk");if(!B||!pend||!starKey(pend)){c.textContent="";return}const left=Math.ceil(60-B.t);
+  if(left>0){c.textContent="★3 "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0");c.className="bclk"+(left<=15?" hurry":"")}else{c.textContent="★3 시간 지남";c.className="bclk late"}}
 function endLoop(){cancelAnimationFrame(raf);B=null;$("res").classList.remove("on");$("cut").classList.remove("on")}
 /* ---------- 보스 기믹·격파 ---------- */
 const GIMC={mng:"snipe",kor:"regen",jpn:"phan",chn:"bar",vnm:"regen",phl:"mir",tha:"bar",idn:"snipe",mys:"phan",nzl:"regen",aus:"bar",kaz:"snipe",uzb:"mir",npl:"regen",geo:"phan",ukr:"bar",rus:"phan",mar:"mir",lbn:"snipe",irn:"bar",tur:"mir",zaf:"regen",egy:"phan",grc:"phan",cze:"mir",rou:"regen",pol:"snipe",hun:"bar",aut:"regen",deu:"mir",isl:"mir",fin:"bar",nor:"phan",dnk:"snipe",swe:"regen",irl:"regen",prt:"snipe",esp:"phan",nld:"bar",ita:"mir",fra:"regen",gbr:"bar"};
@@ -2265,8 +2309,8 @@ function startBattle(){
   const sy=synOf(S.party).v,me=S.party.map(k=>unitOf(k,sy)),sp=spec(pend);
   const en=sp.foes.map(([h,o])=>mkUnit(h,"en",o&&o.boss?Object.assign({gim:gimOf(h,pend)},o):o));
   const fb=$("fbg");fb.style.backgroundImage='url("'+BG[sp.bg[0]]+'")';fb.style.backgroundSize=sp.bg[1];fb.style.backgroundPosition=sp.bg[2];
-  $("bT").textContent=sp.title;
-  B=newBattle(me,en,{manual:S.manual,joints:jointsFor(S.party)});B.cutSeen={};preCut();preFx();spd=S.spd||1;$("bSpd").textContent=spd+"배속";cutTxt();$("bSkip").style.display=cleared(pend)?"":"none";$("warnB").className="";$("bMan").textContent=S.manual?"필살 수동":"필살 자동";$("bMan").classList.toggle("on",S.manual);
+  $("bT").textContent=shortTitle(sp.title);pauseOn(false);
+  B=newBattle(me,en,{manual:S.manual,joints:jointsFor(S.party)});B.cutSeen={};preCut();preFx();spd=S.spd||1;spdTxt();clkSync();cutTxt();$("bSkip").style.display=cleared(pend)?"":"none";$("warnB").className="";$("bMan").textContent=S.manual?"수동":"AUTO";$("bMan").classList.toggle("on",!S.manual);
   const F=$("field");F.querySelectorAll(".u,.dmg,.shot,.efx,.pt").forEach(e=>e.remove());PTN=0;SLOW.until=0;FIN.boss=0;dimEl().className="";F.style.transformOrigin="";UE={};
   const solo=B.u.filter(v=>v.side==="en").length===1;
   for(const u of B.u){
@@ -2303,7 +2347,7 @@ function sync(){bossSync();for(const id in UE){const o=UE[id],u=o.u;o.hp.style.w
   const ks=[...new Set(u.fx.map(f=>f.k))];if(u.shield>0)ks.unshift("shield");const str=ks.join(",");
   if(str!==o.bs){o.bs=str;o.bf.innerHTML=ks.slice(0,4).map(k=>k==="shield"?'<i class="g1">막</i>':'<i class="'+(FXL[k][1]?"g1":"b1")+'">'+FXL[k][0]+'</i>').join("")}}}
 function tapUlt(u){if(!B||B.over||!B.manual||!u.alive||u.en<100)return;if(busy){u.req=true;return}const ev=forceUlt(B,u);if(ev.length){show(ev);sync();if(B.over)endSoon()}}
-$("bMan").onclick=()=>{S.manual=!S.manual;save();if(B)B.manual=S.manual;$("bMan").textContent=S.manual?"필살 수동":"필살 자동";$("bMan").classList.toggle("on",S.manual);toast(S.manual?"게이지가 찬 히로인 카드를 누르면 필살기를 써요":"필살기를 자동으로 써요")};
+$("bMan").onclick=()=>{S.manual=!S.manual;save();if(B)B.manual=S.manual;$("bMan").textContent=S.manual?"수동":"AUTO";$("bMan").classList.toggle("on",!S.manual);toast(S.manual?"게이지가 찬 히로인 카드를 누르면 필살기를 써요":"필살기를 자동으로 써요")};
 function center(id){const F=$("field").getBoundingClientRect(),r=UE[id].d.querySelector(".art").getBoundingClientRect();return [(r.left-F.left+r.width/2)/SCALE,(r.top-F.top+r.height*.45)/SCALE]}
 /* 떠오르는 숫자·글자: 같은 히로인 위에 겹치면 위아래·좌우로 비켜 뜸, 상태 글자는 숫자보다 위 */
 const POPQ={};
@@ -2506,10 +2550,10 @@ async function show(ev){
 function loop(now){
   if(!B)return;
   const dt=Math.min(.1,(now-last)/1000)*spd*slowK(now);last=now;
-  if(!busy&&!B.over&&!ROT){
+  if(!busy&&!B.over&&!ROT&&!PAUSED){
     let acc=dt;
     while(acc>0&&!busy&&!B.over){const s=Math.min(.05,acc);acc-=s;const ev=step(B,s);if(ev.length){show(ev);if(ev.some(e=>e.k==="ult"))break}}
-    sync();
+    sync();clkSync();
     if(B.over){endSoon();return}
   }
   raf=requestAnimationFrame(loop);
@@ -3077,7 +3121,7 @@ function music(m){curMusic=m;clearInterval(musTimer);musTimer=0;if(!S||!S.sound|
     if(m!=="field"&&i%2===0)noise(t,.05,m==="boss"?300:500,.08,2);
     musStep++},60000/M.bpm/2);
 }
-function sndUI(){document.querySelectorAll(".snd").forEach(b=>{b.textContent=S.sound?"소리 켬":"소리 끔";b.classList.toggle("off",!S.sound)})}
+function sndUI(){document.querySelectorAll(".snd").forEach(b=>{if(!b.classList.contains("rb"))b.textContent=S.sound?"소리 켬":"소리 끔";b.classList.toggle("off",!S.sound)})}
 document.addEventListener("pointerdown",e=>{if(!S||!S.sound)return;const first=!AC;ac();if((first||!musTimer)&&AC)music(curMusic);if(e.target.closest&&e.target.closest(".btn,.ico,.ncard,.hc,.pin"))sfx("tap")},true);
 document.querySelectorAll(".snd").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();S.sound=!S.sound;save();sndUI();if(S.sound){ac();music(curMusic)}else{clearInterval(musTimer);musTimer=0}}));
 /* 화면 맞추기: 가로면 폭 1024 기준(아이패드 4:3이면 1024x768), 세로면 폭 400 기준, 높이는 화면 비율대로 */
@@ -3257,7 +3301,7 @@ function fit(){const p=getComputedStyle($("probe")),pl=parseFloat(p.paddingLeft)
   const m="land",W=1024,H=rot?768:Math.round(W*h/w);SCALE=rot?w/W:w/W;
   const a=$("app");a.style.width=W+"px";a.style.height=H+"px";
 a.style.left=pl+"px";a.style.top=pt+"px";a.style.transform="scale("+SCALE+")";sdCrisp(SCALE);
-  const ch=m!==MODE||(was&&!rot);MODE=m;document.documentElement.className=m+(SCALE<.9?" ph":"");applyUi();
+  const ch=m!==MODE||(was&&!rot);MODE=m;document.documentElement.className=m+(SCALE<.9?" ph":"")+(H<560?" short":"");applyUi();
   if(ch&&S){if(ST||SM){}else if(cur==="bat"&&B){const solo=B.u.filter(v=>v.side==="en").length===1;for(const id in UE)placeU(UE[id].d,UE[id].u,solo)}else if(["map","chap","castle","gacha","dex"].includes(cur))go(cur)}}
 addEventListener("resize",fit);addEventListener("orientationchange",()=>setTimeout(fit,250));
 /* 전체 화면 버튼: 이 화면이 전체 화면을 허락할 때만 보임(아이패드 Safari 등). Claude 앱 안에서는 대개 허락되지 않아 숨겨짐 */
