@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ASHWARD 홈 화면 시안 · 다크 판타지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0910;--ink:#f3eee8;--mute:rgba(243,238,232,.58);--faint:rgba(243,238,232,.14);--line:rgba(243,238,232,.18);--acc:#e8b86a;--acc2:#c2416b}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+#s{position:fixed;inset:0;overflow:hidden}
+/* 일러: 화면 오른쪽 2/3를 크게 차지 */
+.art{position:absolute;top:0;bottom:0;right:4%;width:62%;background:url(lobby.jpg) center 18%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%,#000 80%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 26%,#000 80%,transparent 100%)}
+.glow{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 62% 40%,rgba(194,65,107,.16),transparent 70%),linear-gradient(90deg,var(--bg) 18%,rgba(10,9,16,.55) 44%,transparent 62%),linear-gradient(0deg,rgba(10,9,16,.95) 0,transparent 34%),linear-gradient(180deg,rgba(10,9,16,.7) 0,transparent 16%)}
+.grain{position:absolute;inset:0;opacity:.025;background-image:repeating-linear-gradient(115deg,#fff 0 1px,transparent 1px 7px)}
+/* 위 줄: 판·테두리 없이 글자와 얇은 선만 */
+.top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:22px;padding:calc(18px + env(safe-area-inset-top)) max(34px,env(safe-area-inset-right)) 0 max(34px,env(safe-area-inset-left))}
+.lv{display:flex;align-items:center;gap:12px}
+.ring{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:17px;background:conic-gradient(var(--acc) 0 22%,var(--faint) 22% 100%);position:relative}
+.ring::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--bg)}
+.ring b{position:relative;z-index:1}
+.lv small{display:block;font-size:11px;letter-spacing:.2em;color:var(--mute)}
+.lv span{font-size:15px;font-weight:500}
+.sp{flex:1}
+.cur{display:flex;align-items:center;gap:20px;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
+.cur i{display:inline-block;width:9px;height:9px;transform:rotate(45deg);margin-right:8px;vertical-align:1px}
+.cur .sep{width:1px;height:16px;background:var(--line)}
+.ic{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.5;opacity:.85}
+/* 왼쪽: 큰 산세리프 이름 */
+.hero{position:absolute;left:max(56px,env(safe-area-inset-left));top:23%;width:42%}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.32em;color:var(--acc);font-weight:500}
+.tag::before{content:"";width:28px;height:1px;background:var(--acc)}
+.name{font-size:112px;line-height:1;font-weight:900;letter-spacing:-.03em;margin:18px 0 10px}
+.sub{font-size:17px;color:var(--mute);font-weight:300;letter-spacing:.04em}
+.sub b{color:var(--ink);font-weight:500}
+.stars{margin-top:16px;display:flex;gap:6px}
+.stars i{width:10px;height:10px;transform:rotate(45deg);border:1px solid var(--acc)}
+.stars i.on{background:var(--acc)}
+.quote{margin-top:34px;padding-left:18px;border-left:1px solid var(--acc2);font-size:16px;font-weight:300;line-height:1.7;color:rgba(243,238,232,.82);max-width:360px}
+/* 오른쪽 메뉴: 상자 없이 아이콘+글자, 얇은 구분선 */
+.menu{position:absolute;right:max(34px,env(safe-area-inset-right));top:16%;display:flex;flex-direction:column}
+.menu a{display:flex;align-items:center;justify-content:flex-end;gap:16px;padding:15px 0;min-width:170px;border-bottom:1px solid var(--faint);font-size:16px;font-weight:500;letter-spacing:.06em;color:var(--ink);text-decoration:none;position:relative}
+.menu a:first-child{border-top:1px solid var(--faint)}
+.menu a small{font-size:10px;letter-spacing:.24em;color:var(--mute);font-weight:400;margin-right:auto}
+.menu .dot{position:absolute;right:-8px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--acc2);box-shadow:0 0 10px var(--acc2)}
+/* 왼쪽 아래 소식: 비스듬히 자른 패널 */
+.news{position:absolute;left:max(56px,env(safe-area-inset-left));bottom:calc(52px + env(safe-area-inset-bottom));width:360px;height:104px;display:flex;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);background:rgba(243,238,232,.06);backdrop-filter:none}
+.news .ph{width:120px;background:url(news.jpg) center 20%/cover;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
+.news .tx{padding:18px 30px 0 6px}
+.news small{font-size:11px;letter-spacing:.26em;color:var(--acc)}
+.news b{display:block;font-size:20px;font-weight:700;margin:6px 0 4px}
+.news span{font-size:13px;color:var(--mute)}
+.pg{position:absolute;left:max(56px,env(safe-area-inset-left));bottom:calc(30px + env(safe-area-inset-bottom));display:flex;gap:6px}
+.pg i{width:18px;height:2px;background:var(--faint)}.pg i.on{width:34px;background:var(--acc)}
+/* 출격: 비스듬히 자른 큰 판 하나 */
+.go{position:absolute;right:max(34px,env(safe-area-inset-right));bottom:calc(46px + env(safe-area-inset-bottom));width:340px;height:132px;padding:18px 34px 0 54px;clip-path:polygon(28px 0,100% 0,100% 100%,0 100%);background:linear-gradient(100deg,#c2416b,#e8b86a);color:#120a10;box-shadow:0 0 40px rgba(194,65,107,.35)}
+.go small{font-size:11px;letter-spacing:.28em;font-weight:700;opacity:.75}
+.go b{display:flex;align-items:center;justify-content:space-between;font-size:40px;font-weight:900;letter-spacing:.02em;margin-top:2px}
+.go b svg{width:38px;height:38px;stroke:#120a10;stroke-width:2.2;fill:none}
+.go span{display:block;font-size:13px;font-weight:500;opacity:.8;margin-top:-2px}
+@media (max-height:620px){
+.hero{top:20%}.name{font-size:64px;margin:10px 0 6px}.sub{font-size:14px}.stars{margin-top:10px}.quote{display:none}
+.menu{top:15%}.menu a{padding:9px 0;min-width:150px;font-size:14px}.menu a small{display:none}
+.news{width:280px;height:82px;bottom:calc(30px + env(safe-area-inset-bottom))}.news .ph{width:84px}.news .tx{padding:10px 24px 0 4px}.news b{font-size:16px;margin:3px 0 2px}.news span{font-size:11px}
+.pg{bottom:calc(16px + env(safe-area-inset-bottom))}
+.go{width:260px;height:104px;padding:12px 26px 0 44px;bottom:calc(26px + env(safe-area-inset-bottom))}.go b{font-size:30px}.go b svg{width:30px;height:30px}.go small{font-size:10px}.go span{font-size:11px}
+.top{padding-top:calc(12px + env(safe-area-inset-top))}.mark{display:none}}
+.mark{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:11px;letter-spacing:.3em;color:rgba(243,238,232,.35)}
+</style>
+</head>
+<body>
+<div id="s">
+  <div class="art"></div><div class="glow"></div><div class="grain"></div>
+
+  <div class="top">
+    <div class="lv"><div class="ring"><b>9</b></div><div><small>KNIGHTS</small><span>기사단</span></div></div>
+    <div class="sp"></div>
+    <div class="cur">
+      <span><i style="background:#e8b86a"></i>1,370</span><span class="sep"></span>
+      <span><i style="background:#a98cf0"></i>97</span><span class="sep"></span>
+      <span><i style="background:#e9708f"></i>31</span><span class="sep"></span>
+      <span><i style="background:#7fd3e6"></i>85</span>
+    </div>
+    <svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>
+    <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+  </div>
+
+  <div class="hero">
+    <div class="tag">LOBBY · 영웅</div>
+    <div class="name">링링</div>
+    <div class="sub"><b>중국</b> · 메이드 · 돌격 · 불</div>
+    <div class="stars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    <div class="quote">아직 안 주무세요? 그럼 저도 조금만 더 있을게요.</div>
+  </div>
+
+  <nav class="menu">
+    <a><small>CASTLE</small>기사의 성<svg class="ic" viewBox="0 0 24 24"><path d="M4 21V9l3-2 3 2V5l2-2 2 2v4l3-2 3 2v12z"/><path d="M10 21v-5h4v5"/></svg></a>
+    <a><small>SUMMON</small>소환<svg class="ic" viewBox="0 0 24 24"><path d="M12 2 4 10l8 12 8-12z"/><path d="M4 10h16M12 2v20"/></svg></a>
+    <a><small>ARCHIVE</small>도감<svg class="ic" viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></svg></a>
+    <a><small>QUESTS</small>임무<span class="dot"></span><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="m9 12 2 2 4-4"/></svg></a>
+    <a><small>STORY</small>이야기<svg class="ic" viewBox="0 0 24 24"><path d="M20 4C10 4 5 10 5 20"/><path d="M20 4c0 8-6 12-12 12"/></svg></a>
+  </nav>
+
+  <div class="news"><div class="ph"></div><div class="tx"><small>EVENT</small><b>첫 주 미션</b><span>7일 남음 · 받을 보상 2개</span></div></div>
+  <div class="pg"><i></i><i class="on"></i><i></i><i></i></div>
+
+  <div class="go"><small>CHAPTER 2 · 권장 Lv 8</small><b>출격<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><span>동남아·오세아니아</span></div>
+
+  <div class="mark">시안 · 다크 판타지 · 실제 게임에는 아직 안 들어갔어요</div>
+</div>
+</body>
+</html>
