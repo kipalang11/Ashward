@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="icon/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-title" content="ASHWARD">
-<script>/* 새 판이 올라가면: 처음 열 때는 바로 새로 불러오고, 앱으로 돌아올 때·10분마다 확인해서 "새 판" 띠를 띄움 */(function(){var V="20261226170852",shown=0;function go(t){location.replace(location.pathname+"?v="+t)}function chk(boot){try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;if(boot&&!sessionStorage.getItem("rl"+t)){sessionStorage.setItem("rl"+t,"1");go(t);return}if(shown||!document.body)return;shown=1;var d=document.createElement("div");d.style.cssText="position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483600;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;border-radius:12px;background:#2a1840;border:2px solid #e6c88a;color:#fff4dc;font:15px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.6)";d.innerHTML='<span>새 판이 나왔어요</span><button style="font:600 15px system-ui,sans-serif;padding:7px 14px;border-radius:9px;border:0;background:linear-gradient(#f3d79c,#c99a4e);color:#2a1408">지금 바꾸기</button>';d.querySelector("button").onclick=function(){go(t)};document.body.appendChild(d)}).catch(function(){})}catch(e){}}chk(1);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk(0)});addEventListener("pageshow",function(e){if(e.persisted)chk(0)});setInterval(function(){chk(0)},6e5)})();</script>
+<script>/* 새 판이 올라가면: 처음 열 때는 바로 새로 불러오고, 앱으로 돌아올 때·10분마다 확인해서 "새 판" 띠를 띄움 */(function(){var V="20261226172541",shown=0;function go(t){location.replace(location.pathname+"?v="+t)}function chk(boot){try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;if(boot&&!sessionStorage.getItem("rl"+t)){sessionStorage.setItem("rl"+t,"1");go(t);return}if(shown||!document.body)return;shown=1;var d=document.createElement("div");d.style.cssText="position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483600;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;border-radius:12px;background:#2a1840;border:2px solid #e6c88a;color:#fff4dc;font:15px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.6)";d.innerHTML='<span>새 판이 나왔어요</span><button style="font:600 15px system-ui,sans-serif;padding:7px 14px;border-radius:9px;border:0;background:linear-gradient(#f3d79c,#c99a4e);color:#2a1408">지금 바꾸기</button>';d.querySelector("button").onclick=function(){go(t)};document.body.appendChild(d)}).catch(function(){})}catch(e){}}chk(1);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk(0)});addEventListener("pageshow",function(e){if(e.persisted)chk(0)});setInterval(function(){chk(0)},6e5)})();</script>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#2a1840"><title>ASHWARD 동아시아 장 시험판</title>
 <meta name="claude:search" content="판타지 수집형 게임 ASHWARD의 동아시아 장 시험판. 가로 화면에서 세계지도로 지역을 고르고, 나라를 골라 옆에서 보는 진형 자동전투를 하고, 이기면 세뇌된 히로인을 해방해 기사의 성 명단에 합류시킨다. 기사단 레벨, 유대 선물, 별, 소환석 뽑기가 있고 어두운 보라와 금빛 화면에 일러스트 컷인이 나온다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1725,6 +1725,46 @@ html.short #upfx .ufSt2{margin:8px 0 4px;padding:8px 14px;row-gap:3px}html.short
 html.short #pMe .fJ,html.short #pMe .fE{font-size:10px}html.short #pMe .fPw{font-size:11px;padding:3px 5px}html.short #pMe .fPw small{display:none}
 #chips .srt.on{color:#1a0f24!important;background:linear-gradient(90deg,#e8b86a,#ffe1a6)!important;font-weight:700}
 .hc .t{position:relative}.hc .hpw{position:absolute;right:8px;bottom:6px;font-size:12px;font-weight:700;color:#ffe1a6;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+/* 12-27 전략 전투(칸 판) */
+#pMode{display:flex;align-items:center;gap:0;margin-right:auto;border:1px solid rgba(232,184,106,.45);background:rgba(10,6,16,.6)}
+#pMode small{font-size:11px;letter-spacing:.12em;color:rgba(243,230,204,.65);padding:0 10px}
+#pMode button{min-height:44px;padding:0 16px;font-size:14px;font-weight:700;color:rgba(243,238,232,.7);background:transparent;border:0;border-left:1px solid rgba(232,184,106,.25)}
+#pMode button i{font-style:normal;font-size:11px;font-weight:500;opacity:.75}
+#pMode button.on{color:#1a0f24;background:linear-gradient(90deg,#e8b86a,#ffe1a6)}
+html.short #pMode button{min-height:36px;padding:0 10px;font-size:12px}html.short #pMode small{display:none}
+.gbd{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.gbd .gt{fill:rgba(10,6,16,.35);stroke:rgba(255,236,200,.42);stroke-width:1;vector-effect:non-scaling-stroke}
+.gbd .gt.o{fill:rgba(10,6,16,.22)}
+.gbd .gt.gm{fill:rgba(70,120,230,.22)}.gbd .gt.gm.o{fill:rgba(70,120,230,.32)}
+.gbd .gt.ge{fill:rgba(200,50,90,.2)}.gbd .gt.ge.o{fill:rgba(200,50,90,.3)}
+.gbd .gt.gc{fill:rgba(232,184,106,.12)}
+#field.grid .gbd{filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+#field.grid .u{transition:left .32s ease-out,bottom .32s ease-out,width .32s,transform .18s,opacity .5s,filter .5s}
+#field.grid .u .nm{font-size:11px}#field.grid .u .jb,#field.grid .u .el{font-size:9px}
+#field.grid .u.mv .sdi{animation:gHop .32s ease-out}
+@keyframes gHop{40%{translate:0 -8%}}
+#gprep{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;background:radial-gradient(ellipse at 50% 60%,#2a1440,#0a0610 72%)}
+#gprep.on{display:flex}
+#gprep .gpTop{padding:14px 20px 6px;display:flex;flex-direction:column;gap:4px}
+#gprep .gpTop b{font-size:20px;color:#ffe1a6;letter-spacing:.06em}
+#gprep .gpTop span{font-size:13px;color:rgba(243,238,232,.72)}
+#gprep .gpB{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 16px}
+#gprep .gpField{position:relative;height:100%;max-width:100%;aspect-ratio:16/9}
+#gprep .gpField .gbd{pointer-events:auto}
+#gprep .gpField .gt.can{cursor:pointer;pointer-events:auto}
+#gprep .gpField .gt.can:hover{fill:rgba(110,160,255,.28)}
+#gprep .gpu{position:absolute;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+#gprep .gpu.en{cursor:default;filter:saturate(.85)}
+#gprep .gpa{display:block;width:100%;aspect-ratio:3/4;background-size:contain;background-repeat:no-repeat;background-position:50% 100%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+#gprep .gpu.en .gpa{transform:scaleX(-1);filter:drop-shadow(0 4px 6px rgba(0,0,0,.6)) brightness(.8) sepia(.3) hue-rotate(-30deg)}
+#gprep .gpu .gpa.art{border-radius:4px;background-size:cover}
+#gprep .gpn{display:flex;gap:3px;align-items:center;font-size:10px;padding:1px 5px;background:rgba(10,5,18,.85);color:#f3e6cc;white-space:nowrap;margin-top:-4px}
+#gprep .gpn .el{position:static;font-size:9px;font-style:normal}
+#gprep .gpu.sel .gpa{filter:drop-shadow(0 0 8px #ffe1a6) drop-shadow(0 0 2px #fff)}
+#gprep .gpu.sel .gpn{background:linear-gradient(90deg,#e8b86a,#ffe1a6);color:#1a0f24}
+#gprep .gpFoot{display:flex;justify-content:flex-end;gap:12px;padding:10px 20px 14px}
+#gprep .gpFoot .btn{min-width:150px;min-height:48px}
+html.short #gprep .gpTop{padding:6px 14px 2px}html.short #gprep .gpTop b{font-size:15px}html.short #gprep .gpTop span{font-size:11px}html.short #gprep .gpFoot{padding:4px 14px 6px}html.short #gprep .gpFoot .btn{min-height:36px;min-width:110px}
 </style>
 </head>
 <body><div id="topTint"></div>
@@ -1735,7 +1775,7 @@ html.short #pMe .fJ,html.short #pMe .fE{font-size:10px}html.short #pMe .fPw{font
   <div id="tBg"></div><div id="tRays"></div><div id="tHer"></div><div id="tDust"></div>
   <div class="logo ttl" aria-label="ASHWARD"><span>A</span><span>S</span><span>H</span><span>W</span><span>A</span><span>R</span><span>D</span></div>
   <div class="sub2">여신의 황혼</div>
-  <p>시험판 · 1~8장 · 수치와 대사는 임시예요 · <span class="bver">판 12.27 02:07</span></p>
+  <p>시험판 · 1~8장 · 수치와 대사는 임시예요 · <span class="bver">판 12.27 02:24</span></p>
   <div id="tProg"></div>
   <div id="tBtns">
     <button class="btn sub" id="bReset">처음부터 다시</button>
@@ -1749,7 +1789,7 @@ html.short #pMe .fJ,html.short #pMe .fE{font-size:10px}html.short #pMe .fPw{font
   <div id="hBg"></div><div id="hGlow"></div>
   <div id="hStage"><div id="hHer" class="art"></div></div><div id="hShade"></div><div id="hSay"></div><div id="hName"></div>
   <div id="hTop">
-    <div id="hLv"><b id="hLvN">Lv 1</b><span>기사단</span></div><span class="bver hv">판 12.27 02:07</span>
+    <div id="hLv"><b id="hLvN">Lv 1</b><span>기사단</span></div><span class="bver hv">판 12.27 02:24</span>
     <span class="sp"></span>
     <div id="hRes" data-res></div>
     <button class="hsm fsb" style="display:none" aria-label="전체 화면">전체 화면</button><button class="hsm snd" aria-label="소리">소리 켬</button>
@@ -1901,8 +1941,35 @@ function initBoss(u){if(!u.boss||u.side!=="en")return;u.bmax=u.brk=u.tough>1.2?1
   if(u.gim==="bar"){u.barM=u.bar=Math.round(u.max*.3)}if(u.gim==="phan")u.phn=2}
 function brkHit(u,n,ev){if(!u||!u.bmax||u.broke>0||!u.alive)return;u.brk=Math.max(0,u.brk-n);
   if(u.brk<=0){u.broke=5;u.warn=0;u.gw=0;u.snT=null;if(!u.fx.some(f=>f.k==="stun"))u.fx.push({k:"stun",t:5,v:0,acc:0});else u.fx.find(f=>f.k==="stun").t=5;u.fx=u.fx.filter(f=>f.k!=="reflect");ev&&ev.push({k:"break",t:u.id})}}
+/* 전략 전투(12-27 진국님 "간단 버전과 칸판 전투인 전략 버전을 두개다 유지"): 7×5 칸, 왼쪽 0~2열 우리, 4~6열 적.
+   직업별 사거리(칸)·이동 간격(초). 사거리 안에 적이 없으면 한 칸씩 다가가고, 있을 때만 기본 공격을 해요. 스킬·필살은 지금처럼 */
+const GRNG={수호:1,돌격:1,사격:3,지원:2},GMV={수호:.5,돌격:.3,사격:.45,지원:.45},GW=7,GH=5;
+const gd=(a,b)=>Math.max(Math.abs(a.gx-b.gx),Math.abs(a.gy-b.gy));
+const grng=u=>(GRNG[u.h.j]||1)+(u.boss&&u.h.j!=="사격"?0:0);
+const inR=(u,t)=>gd(u,t)<=grng(u);
+function gOcc(B,x,y,me){return B.u.some(v=>v!==me&&v.alive&&v.gx===x&&v.gy===y)}
+function gNear(B,u){const e=live(B,u.side==="me"?"en":"me");return e.reduce((m,t)=>!m||gd(u,t)<gd(u,m)||(gd(u,t)===gd(u,m)&&Math.abs(t.gy-u.gy)<Math.abs(m.gy-u.gy))?t:m,null)}
+function gMove(B,u,dt,ev){if(has(u,"stun")||u.warn>0)return;u.mt=(u.mt||0)-dt;if(u.mt>0)return;
+  const t=gNear(B,u);if(!t)return;const foe=live(B,u.side==="me"?"en":"me"),near=foe.filter(x=>gd(u,x)<=1);
+  /* 사격은 적이 붙으면 한 칸 물러남(2초에 한 번) */
+  if(u.h.j==="사격"&&near.length&&(u.rt||0)<=B.t){const back=u.side==="me"?-1:1,nx=u.gx+back;if(nx>=0&&nx<GW&&!gOcc(B,nx,u.gy,u)){u.gx=nx;u.rt=B.t+2;u.mt=GMV[u.h.j];ev.push({k:"mv",t:u.id});return}}
+  if(foe.some(x=>inR(u,x)))return;
+  const cur=gd(u,t);let best=null,bs=1e9;
+  for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){if(!dx&&!dy)continue;const x=u.gx+dx,y=u.gy+dy;if(x<0||x>=GW||y<0||y>=GH||gOcc(B,x,y,u))continue;
+    const d=Math.max(Math.abs(t.gx-x),Math.abs(t.gy-y));if(d>cur)continue;if(d===cur&&Math.abs(t.gy-y)>=Math.abs(t.gy-u.gy))continue;
+    const s=d*10+Math.abs(t.gy-y)*2+(dy&&u.h.j!=="돌격"?1:0);if(s<bs){bs=s;best=[x,y]}}
+  u.mt=GMV[u.h.j]||.45;if(best){u.gx=best[0];u.gy=best[1];ev.push({k:"mv",t:u.id})}}
+/* 추천 배치: 우리 편 앞열(2) 수호·돌격, 가운데(1) 지원, 뒤(0) 사격. 적은 거울처럼 4~6열, 보스는 5열 가운데 */
+function gAuto(list,side){const ORD=[2,1,3,0,4],cols=side==="me"?{수호:2,돌격:2,지원:1,사격:0}:{수호:4,돌격:4,지원:5,사격:6},taken={};
+  const put=(u,c)=>{const fb=side==="me"?[c,c===2?1:c===0?1:0,c===2?0:2]:[c,c===4?5:c===6?5:6,c===4?6:4];for(const cc of fb)for(const r of ORD){const key=cc+","+r;if(!taken[key]){taken[key]=1;u.gx=cc;u.gy=r;return}}};
+  list.filter(u=>u.boss).forEach(u=>put(u,side==="me"?1:5));
+  ["수호","돌격","지원","사격"].forEach(j=>list.filter(u=>!u.boss&&u.h.j===j).forEach(u=>put(u,cols[j])))}
+function gPlace(B,pos){const me=B.u.filter(u=>u.side==="me"),en=B.u.filter(u=>u.side==="en");gAuto(en,"en");gAuto(me,"me");
+  if(pos){const used={};me.forEach(u=>{const p=pos[u.h.k];if(p&&p[0]>=0&&p[0]<=2&&p[1]>=0&&p[1]<GH&&!used[p[0]+","+p[1]]){u.gx=p[0];u.gy=p[1]}});
+    /* 겹치면 추천 자리로 */const seen={};me.forEach(u=>{const k=u.gx+","+u.gy;if(seen[k]){for(let c=2;c>=0;c--)for(let r=0;r<GH;r++)if(!me.some(v=>v.gx===c&&v.gy===r)){u.gx=c;u.gy=r;c=-1;break}}seen[u.gx+","+u.gy]=1})}
+  B.u.forEach(u=>{u.mt=.3+Math.random()*.3})}
 function newBattle(mine,foes,opt){foes.forEach(initBoss);const g=lvGap(mine,foes);if(g>0){const [ka,kd]=gapMul(g);mine.forEach(u=>u.atk=Math.round(u.atk*ka));foes.forEach(u=>u.atk=Math.round(u.atk*kd))}
-  return {u:place(mine).concat(place(foes)),t:0,over:null,manual:!!(opt&&opt.manual),joints:(opt&&opt.joints)||[],gap:g}}
+  const B={u:place(mine).concat(place(foes)),t:0,over:null,manual:!!(opt&&opt.manual),joints:(opt&&opt.joints)||[],gap:g,grid:!!(opt&&opt.grid)};if(B.grid)gPlace(B,opt.gpos);return B}
 const live=(B,s)=>B.u.filter(u=>u.alive&&u.side===s);
 const dead=(B,s)=>B.u.filter(u=>!u.alive&&u.side===s);
 const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -1914,8 +1981,9 @@ function addFx(u,k,t,v,ev,src){if(!u||!u.alive)return;if(k==="stun"&&u.bmax)brkH
 const A=u=>u.atk*(1+sum(u,"atkUp")-sum(u,"atkDn"))*(u.pas&&u.h.j==="사격"?(u.pas.t===2?1.15:1.1):1);
 const D=u=>u.def*Math.max(.2,1+sum(u,"defUp")-sum(u,"defDn"));
 const SPD=u=>u.spd*Math.max(.3,1+sum(u,"spdUp")-sum(u,"slow"));
-function pickMelee(B,s){const e=live(B,s);const tt=e.filter(u=>has(u,"taunt"));if(tt.length)return tt[0];const f=e.filter(u=>u.row===0);const p=f.length?f:e;return p[Math.floor(Math.random()*p.length)]}
-function pickShot(B,s){const e=live(B,s);const tt=e.filter(u=>has(u,"taunt"));if(tt.length&&Math.random()<.7)return tt[0];return Math.random()<.6?lowest(e,t=>t.hp):e[Math.floor(Math.random()*e.length)]}
+function gPool(B,s){const e=live(B,s);if(!B.grid||!B.cur)return e;const r=e.filter(t=>inR(B.cur,t));return r.length?r:e}
+function pickMelee(B,s){const e=gPool(B,s);const tt=e.filter(u=>has(u,"taunt"));if(tt.length)return tt[0];const f=e.filter(u=>u.row===0);const p=f.length?f:e;return p[Math.floor(Math.random()*p.length)]}
+function pickShot(B,s){const e=gPool(B,s);const tt=e.filter(u=>has(u,"taunt"));if(tt.length&&Math.random()<.7)return tt[0];return Math.random()<.6?lowest(e,t=>t.hp):e[Math.floor(Math.random()*e.length)]}
 function lowest(arr,key){return arr.reduce((m,u)=>(!m||key(u)<key(m))?u:m,null)}
 function ramp(B){return B.t>60?1+(B.t-60)/30:1}
 function dmgTo(B,t,d,ev,a,crit,el,kind){
@@ -1990,7 +2058,8 @@ function doActive0(B,u,ev){
   else if(j==="사격"){const x=pickShot(B,foe);hit(B,u,x,1.3,ev,"shot");addFx(x,"defDn",6,.25,ev)}
   else{const L=live(B,ally),x=lowest(L,y=>y.hp/y.max);heal(u,x,A(u)*1.2,ev);const s=L.reduce((m,y)=>!m||A(y)>A(m)?y:m,null);addFx(s,"atkUp",6,.2,ev)}
 }
-function act(B,u,ev){
+function act(B,u,ev){B.cur=u;try{act0(B,u,ev)}finally{B.cur=null}}
+function act0(B,u,ev){
   const foe=u.side==="me"?"en":"me",ally=u.side;
   if(u.en>=100&&(u.side==="en"||!B.manual||u.req)){u.req=false;const jp=partnerOf(B,u);if(jp){doJoint(B,u,jp.p,jp.n,ev);return}doUlt(B,u,ev);return}
   if(u.acd<=0){u.acd=8*rnd(.9,1.1);u.en=Math.min(100,u.en+15);doActive(B,u,ev);return}
@@ -2042,8 +2111,11 @@ function step(B,dt){
       u.warn-=dt;if(u.warn<=0){u.warn=0;u.wcd=u.rage?8:11;const M=live(B,"me"),tt=M.filter(x=>has(x,"taunt"));
         ev.push({k:"big",a:u.id,block:tt.length>0});if(tt.length)tt.forEach(x=>hit(B,u,x,2.4/u.tough,ev,"ult"));else M.forEach(x=>hit(B,u,x,(u.aoe?1.3:1.7)/u.tough,ev,"ult"))}}
     else if(!has(u,"stun")){u.wcd-=dt;if(u.wcd<=0){u.warn=2.8;ev.push({k:"warn",a:u.id});live(B,"me").forEach(x=>{if(x.h.j==="수호"&&x.acd<4)x.acd=0})}}}
+  if(B.grid)for(const u of B.u){if(u.alive)gMove(B,u,dt,ev)}
   let next=null;
-  for(const u of B.u){if(!u.alive)continue;if(has(u,"stun")||u.warn>0)continue;const s=SPD(u);u.cd-=dt;u.acd-=dt;if(u.cd<=0&&(!next||u.cd<next.cd))next=u}
+  for(const u of B.u){if(!u.alive)continue;if(has(u,"stun")||u.warn>0)continue;const s=SPD(u);u.cd-=dt;u.acd-=dt;
+    if(B.grid&&!(u.en>=100||u.acd<=0)&&!live(B,u.side==="me"?"en":"me").some(t=>inR(u,t))){if(u.cd<0)u.cd=0;continue}
+    if(u.cd<=0&&(!next||u.cd<next.cd))next=u}
   if(next){next.cd=1.5/SPD(next)*rnd(.95,1.05);act(B,next,ev)}
   check(B);
   return ev;
@@ -2570,6 +2642,10 @@ function openPrep(p){
   {const k=starKey(p),sn=k&&S.stars?S.stars[k]||0:0;$("pStar").innerHTML=k?"별 "+starsTxt(sn)+" · 조건: 승리 · 전원 생존 · 60초 안에 승리"+(sn<3?" (처음 ★3이면 소환석 3)":""):"";}
   {const eL=Math.max(...sp.foes.map(f=>f[1].lv||1)),gp=S.lv-eL;if(gp>0){const [ka,kd]=gapMul(gp);$("pStar").innerHTML+=(($("pStar").innerHTML)?"<br>":"")+"<span style=\"color:#9fe3b0\">레벨 차 보정: 주는 피해 +"+Math.round((ka-1)*100)+"% · 받는 피해 -"+Math.round((1-kd)*100)+"%</span>"}}
   $("pGo").disabled=p.kind==="daily"&&daily().left<=0;sweepBtn(p);
+  {let M=$("pMode");if(!M){M=document.createElement("div");M.id="pMode";const ft=$("pGo").parentElement;ft.insertBefore(M,ft.firstChild)}
+   M.innerHTML='<small>전투 방식</small><button data-m="simple" class="'+(S.bmode!=="grid"?"on":"")+'">간단</button><button data-m="grid" class="'+(S.bmode==="grid"?"on":"")+'">전략 <i>칸 판</i></button>';
+   M.querySelectorAll("button").forEach(b=>b.onclick=()=>{S.bmode=b.dataset.m==="grid"?"grid":"";save();sfx("tap");M.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("pGo").textContent=S.bmode==="grid"?"자리 정하고 시작":"전투 시작"});
+   $("pGo").textContent=S.bmode==="grid"?"자리 정하고 시작":"전투 시작"}
   try{preBattle(S.party.map(k=>BY[k]),sp.foes.map(f=>f[0]))}catch(e){}
   go("prep");
 }
@@ -2584,7 +2660,30 @@ function preBattle(me,foes){preFx();preCut();me.concat(foes).forEach(h=>{if(h&&h
   const b=foes[0];if(b&&ATLAS[b.a])preImg(ATLAS[b.a])}
 const trainGold=()=>Math.round(120+30*S.lv);
 $("pBack").onclick=()=>go("chap");$("pRec").onclick=recommend;$("pEdit").onclick=()=>{back="prep";go("castle")};
-$("pGo").onclick=()=>startBattle();
+$("pGo").onclick=()=>{if(S.bmode==="grid")openGrid();else startBattle()};
+/* ---------- 전략 전투(칸 판) 12-27 진국님: 간단·전략 두 방식을 두고 고름. 1단계: 칸 판 이동·사거리, 배치 화면 ---------- */
+const GKEY=p=>p.kind==="nat"?REGC[p.t.c]||"etc":p.kind==="shadow"?p.ch:p.kind;
+/* 비스듬히 본 판: 뒤 줄(0)이 위, 앞 줄(4)이 아래. 칸 꼭짓점·가운데를 % 좌표로 */
+const GYB=r=>23.5+r*13.2,GSB=r=>.76+r*.065,GXE=(c,r)=>50+(c-3.5)*12.6*GSB(r);
+function gCell(c,r){const p=[[GXE(c,r),GYB(r)],[GXE(c+1,r),GYB(r)],[GXE(c+1,r+1),GYB(r+1)],[GXE(c,r+1),GYB(r+1)]];return {p,x:(p[0][0]+p[1][0]+p[2][0]+p[3][0])/4,y:(GYB(r)+GYB(r+1))/2,s:GSB(r+.5)}}
+function gBoardSvg(sel){let h='<svg class="gbd" viewBox="0 0 100 100" preserveAspectRatio="none">';for(let r=0;r<GH;r++)for(let c=0;c<GW;c++){const q=gCell(c,r);h+='<polygon class="gt '+(c<3?"gm":c>3?"ge":"gc")+((c+r)%2?" o":"")+'" data-c="'+c+'" data-r="'+r+'" points="'+q.p.map(v=>v[0].toFixed(2)+","+v[1].toFixed(2)).join(" ")+'"/>'}return h+'</svg>'}
+function gPosEl(d,u){const q=gCell(u.gx,u.gy),w=(u.boss?13.5:10.4)*q.s;d.style.width=w.toFixed(2)+"%";d.style.left=(q.x-w/2).toFixed(2)+"%";d.style.top="auto";d.style.bottom=(100-q.y-3.2).toFixed(2)+"%";d.style.zIndex=10+u.gy*2+(u.boss?1:0);d._g=u.gx+","+u.gy}
+function openGrid(){const p=pend,sp=spec(p),key=GKEY(p);S.gpos=S.gpos||{};const pos=S.gpos[key]||{};
+  const me=S.party.map(k=>({h:BY[k],k,side:"me"})),en=sp.foes.map(([h,o])=>({h,boss:!!(o&&o.boss),side:"en"}));gAuto(me,"me");gAuto(en,"en");
+  me.forEach(m=>{const q=pos[m.k];if(q&&q[0]>=0&&q[0]<=2&&q[1]>=0&&q[1]<GH){m.gx=q[0];m.gy=q[1]}});
+  {const seen={};me.forEach(m=>{const k2=m.gx+","+m.gy;if(seen[k2]){outer:for(let c=2;c>=0;c--)for(let r=0;r<GH;r++)if(!me.some(o=>o.gx===c&&o.gy===r)){m.gx=c;m.gy=r;break outer}}seen[m.gx+","+m.gy]=1})}
+  let G=$("gprep");if(!G){G=document.createElement("div");G.id="gprep";$("prep").appendChild(G)}
+  let selK=null;
+  const draw=()=>{G.innerHTML='<div class="gpTop"><b>전략 전투 · 자리 정하기</b><span>내 히로인을 누르고 왼쪽 세 줄의 칸을 누르면 옮겨요. 겹치면 서로 바뀌어요. 수호·돌격은 1칸, 지원은 2칸, 사격은 3칸 안의 적을 쳐요.</span></div><div class="gpB"><div class="gpField">'+gBoardSvg()+'</div></div><div class="gpFoot"><button class="btn sub" id="gpX">뒤로</button><button class="btn sub" id="gpRec">추천 배치</button><button class="btn" id="gpGo">이 자리로 전투 시작</button></div>';
+    const F=G.querySelector(".gpField");
+    me.concat(en).forEach(m=>{const d=document.createElement("div");d.className="gpu "+m.side+(m.boss?" boss":"")+(m.k&&m.k===selK?" sel":"");const q=gCell(m.gx,m.gy),w=(m.boss?12.5:10)*q.s;d.style.cssText="width:"+w.toFixed(2)+"%;left:"+(q.x-w/2).toFixed(2)+"%;bottom:"+(100-q.y-5.2).toFixed(2)+"%;z-index:"+(10+m.gy*2);
+      const sd=sdOf(m.h);d.innerHTML='<i class="gpa"></i><span class="gpn"><em class="el e-'+esc(m.h.e)+'">'+esc(m.h.e)+'</em>'+esc(m.h.j)+'</span>';const a=d.querySelector(".gpa");if(sd)a.style.backgroundImage='url("'+sd+'")';else{a.classList.add("art");art(a,m.h,"face")}
+      if(m.side==="me")d.onclick=e=>{e.stopPropagation();selK=selK===m.k?null:m.k;sfx("tap");draw()};F.appendChild(d)});
+    F.querySelectorAll(".gt").forEach(t=>{const c=+t.dataset.c,r=+t.dataset.r;if(c>2)return;t.classList.add("can");t.onclick=()=>{if(!selK)return;const m=me.find(x=>x.k===selK),o=me.find(x=>x.gx===c&&x.gy===r);if(o&&o!==m){o.gx=m.gx;o.gy=m.gy}m.gx=c;m.gy=r;selK=null;sfx("act");draw()}});
+    $("gpX").onclick=()=>{G.classList.remove("on")};
+    $("gpRec").onclick=()=>{gAuto(me,"me");selK=null;sfx("tap");draw()};
+    $("gpGo").onclick=()=>{const o={};me.forEach(m=>o[m.k]=[m.gx,m.gy]);S.gpos[key]=o;save();G.classList.remove("on");startBattle()}};
+  draw();G.classList.add("on")}
 
 /* ---------- 전투 ---------- */
 let B=null,spd=1,raf=0,last=0,busy=0,UE={};
@@ -2636,8 +2735,8 @@ function startBattle(){
   const en=sp.foes.map(([h,o])=>mkUnit(h,"en",o&&o.boss?Object.assign({gim:gimOf(h,pend)},o):o));
   const fb=$("fbg");fb.style.backgroundImage='url("'+BG[sp.bg[0]]+'")';fb.style.backgroundSize=sp.bg[1];fb.style.backgroundPosition=sp.bg[2];
   $("bT").textContent=shortTitle(sp.title);pauseOn(false);
-  B=newBattle(me,en,{manual:S.manual,joints:jointsFor(S.party)});B.cutSeen={};preCut();preFx();spd=S.spd||1;spdTxt();clkSync();cutTxt();$("bSkip").style.display=cleared(pend)?"":"none";$("warnB").className="";$("bMan").textContent=S.manual?"수동":"AUTO";$("bMan").classList.toggle("on",!S.manual);
-  const F=$("field");F.querySelectorAll(".u,.dmg,.shot,.efx,.pt").forEach(e=>e.remove());PTN=0;SLOW.until=0;FIN.boss=0;dimEl().className="";F.style.transformOrigin="";UE={};
+  const GRID=S.bmode==="grid";B=newBattle(me,en,{manual:S.manual,joints:jointsFor(S.party),grid:GRID,gpos:GRID&&S.gpos?S.gpos[GKEY(pend)]:null});B.cutSeen={};preCut();preFx();spd=S.spd||1;spdTxt();clkSync();cutTxt();$("bSkip").style.display=cleared(pend)?"":"none";$("warnB").className="";$("bMan").textContent=S.manual?"수동":"AUTO";$("bMan").classList.toggle("on",!S.manual);
+  const F=$("field");F.querySelectorAll(".u,.dmg,.shot,.efx,.pt,.gbd").forEach(e=>e.remove());F.classList.toggle("grid",!!B.grid);if(B.grid)F.insertAdjacentHTML("afterbegin",gBoardSvg());PTN=0;SLOW.until=0;FIN.boss=0;dimEl().className="";F.style.transformOrigin="";UE={};
   const solo=B.u.filter(v=>v.side==="en").length===1;
   for(const u of B.u){
     const d=document.createElement("div");d.className="u "+u.side+(u.boss?" boss":"");
@@ -2658,6 +2757,7 @@ function startBattle(){
   busy=0;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
 }
 function placeU(d,u,solo){
+  if(B&&B.grid&&u.gx!=null){gPosEl(d,u);return}
   const isMe=u.side==="me",n=u.rowN;d.style.width="";
   if(MODE==="port"){
     if(!isMe&&solo){d.style.left="30%";d.style.top="8%";d.style.width="40%";return}
@@ -2669,7 +2769,7 @@ function placeU(d,u,solo){
   d.style.left=(isMe?(u.row===0?27:10):(u.row===0?63:80))+"%";d.style.top=ys[u.slot]+"%";
 }
 const FXL={atkUp:["공↑",1],defUp:["방↑",1],spdUp:["속↑",1],taunt:["도발",1],reflect:["반사",1],regen:["재생",1],burn:["화상",0],stun:["기절",0],defDn:["방↓",0],slow:["둔화",0],atkDn:["공↓",0]};
-function sync(){bossSync();for(const id in UE){const o=UE[id],u=o.u;o.hp.style.width=(u.hp/u.max*100)+"%";o.en.style.width=u.en+"%";o.d.classList.toggle("full",u.en>=100);o.d.classList.toggle("man",!!(B&&B.manual&&u.side==="me"&&u.en>=100&&u.alive));o.d.classList.toggle("dead",!u.alive);o.d.classList.toggle("shd",u.shield>0);if(u.bmax){o.d.classList.toggle("barr",u.bar>0);o.d.classList.toggle("brk",u.broke>0);o.d.classList.toggle("mirr",u.fx.some(f=>f.k==="reflect"))}o.d.classList.toggle("bup",u.alive&&u.fx.some(f=>FXL[f.k]&&FXL[f.k][1]));o.d.classList.toggle("bdn",u.alive&&u.fx.some(f=>FXL[f.k]&&!FXL[f.k][1]));
+function sync(){bossSync();for(const id in UE){const o=UE[id],u=o.u;if(B&&B.grid&&u.gx!=null&&o.d._g!==u.gx+","+u.gy){o.d.classList.add("mv");gPosEl(o.d,u);clearTimeout(o.mvT);o.mvT=setTimeout(()=>o.d.classList.remove("mv"),340)}o.hp.style.width=(u.hp/u.max*100)+"%";o.en.style.width=u.en+"%";o.d.classList.toggle("full",u.en>=100);o.d.classList.toggle("man",!!(B&&B.manual&&u.side==="me"&&u.en>=100&&u.alive));o.d.classList.toggle("dead",!u.alive);o.d.classList.toggle("shd",u.shield>0);if(u.bmax){o.d.classList.toggle("barr",u.bar>0);o.d.classList.toggle("brk",u.broke>0);o.d.classList.toggle("mirr",u.fx.some(f=>f.k==="reflect"))}o.d.classList.toggle("bup",u.alive&&u.fx.some(f=>FXL[f.k]&&FXL[f.k][1]));o.d.classList.toggle("bdn",u.alive&&u.fx.some(f=>FXL[f.k]&&!FXL[f.k][1]));
   const ks=[...new Set(u.fx.map(f=>f.k))];if(u.shield>0)ks.unshift("shield");const str=ks.join(",");
   if(str!==o.bs){o.bs=str;o.bf.innerHTML=ks.slice(0,4).map(k=>k==="shield"?'<i class="g1">막</i>':'<i class="'+(FXL[k][1]?"g1":"b1")+'">'+FXL[k][0]+'</i>').join("")}}}
 function tapUlt(u){if(!B||B.over||!B.manual||!u.alive||u.en<100)return;if(busy){u.req=true;return}const ev=forceUlt(B,u);if(ev.length){show(ev);sync();if(B.over)endSoon()}}
