@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="apple-touch-icon" href="icon/icon-180.png">
 <link rel="icon" type="image/png" href="icon/icon-192.png">
 <link rel="manifest" href="manifest.json">
@@ -1420,6 +1420,18 @@ html.short #bT{font-size:15px}
 #chap .bar{background:linear-gradient(#1b0f2a,#150c21);border-bottom:0;box-shadow:none;z-index:6}
 #chap #chNote{margin:0;padding:6px 16px 8px;background:#150c21;border-bottom:2px solid rgba(230,200,138,.75);box-shadow:0 1px 0 #05020a,0 6px 14px rgba(0,0,0,.55);z-index:5;color:rgba(255,240,220,.82)}
 
+
+/* 12-26 진국님 "더블 클릭하면 화면이 커져": 두 번 눌러 확대 막기(빠른 연속 탭은 그대로) */
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
+*{touch-action:manipulation}
+
+/* 편성 화면 적 카드: 정보가 잘리지 않게 */
+#pFoe.foeRow .mini{font-size:13px}
+#pFoe.foeRow .mini{position:relative}
+#pFoe.foeRow .mini>div:nth-child(2){white-space:normal;line-height:1.25;padding:5px 3px;overflow:visible;text-overflow:clip;word-break:keep-all}
+#pFoe .fJ{position:absolute;left:5px;top:5px;z-index:3;font-size:11px;line-height:1;padding:3px 6px;border-radius:3px;background:rgba(10,5,18,.82);color:#f3e6cc;box-shadow:inset 0 0 0 1px rgba(230,200,138,.4)}
+#pFoe .fE{position:absolute!important;right:5px;top:5px;left:auto;z-index:3;font-size:11px}
+#pFoe .fB{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:3;font-size:11px;font-weight:800;padding:2px 8px;border-radius:3px;background:linear-gradient(#fff3c4,#e6c88a);color:#1a0f24}
 </style>
 </head>
 <body>
@@ -2234,7 +2246,10 @@ let FOE_E=[];
 function openPrep(p){
   pend=p;const sp=spec(p);FOE_E=sp.foes.map(f=>f[0].e);$("pWhy").textContent="";
   $("pT").textContent=sp.title;$("pFoeT").textContent=sp.foeT;$("pHint").textContent=sp.hint;
-  $("pFoe").innerHTML=sp.foes.map(([h])=>h.ph?'<div class="mini"><div class="ma2"></div><div>'+esc(h.n)+' <span class="el e-'+esc(h.e)+'" style="position:static">'+esc(h.e)+'</span></div></div>':mini(h,1)).join("");
+  $("pFoe").innerHTML=sp.foes.map(([h])=>h.ph?'<div class="mini"><div class="ma2"></div><div>'+esc(h.n)+'</div></div>':mini(h,1)).join("");
+  /* 12-26 진국님 "세뇌된 병사의 정보가 짤려": 직업·속성은 그림 위 모서리로, 이름은 아래 한 줄, 적이 적으면 카드를 넓게 */
+  $("pFoe").classList.add("foeRow");$("pFoe").style.gridTemplateColumns="repeat("+Math.max(4,Math.min(5,sp.foes.length))+",minmax(0,1fr))";
+  [...$("pFoe").children].forEach((m,i)=>{const f=sp.foes[i]&&sp.foes[i][0];if(!f)return;m.insertAdjacentHTML("beforeend",'<span class="fJ">'+esc(f.j||"")+'</span>'+(f.e?'<span class="el e-'+esc(f.e)+' fE">'+esc(f.e)+'</span>':'')+(sp.foes[i][1]&&sp.foes[i][1].boss?'<span class="fB">보스</span>':''))});
   $("pFoe").querySelectorAll(".ma2").forEach((e,i)=>{const h=sp.foes.filter(([h])=>h.ph)[i]&&sp.foes.filter(([h])=>h.ph)[i][0];e.style.aspectRatio="4/5";if(h&&FOESD[h.j]){e.classList.add("fsd");e.style.backgroundImage='url("'+FOESD[h.j]+'")'}else bgArt(e,"phantom")});fillMinis($("pFoe"),1);
   {const bf=sp.foes.find(f=>f[1]&&f[1].boss),G=$("pGim");if(bf&&!bf[0].ph){const gi=gimInfo(bf[0],p);G.style.setProperty("--wc",ECOL[gi.w[0]]||"#fff");G.innerHTML='<span class="gI">'+gi.i+'</span><div><b>보스 패턴 · '+esc(gi.n)+'</b><span class="gW">약점 '+gi.w.map(x=>'<i class="el e-'+esc(x)+'">'+esc(x)+'</i>').join("")+'</span><br><small>'+esc(gi.t)+' · 약점 속성 공격과 기절로 격파 게이지를 깎아요</small></div>';G.style.display="flex"}else G.style.display="none"}
   $("pSyn").textContent=synText(S.party)+(jointText(S.party)?" · "+jointText(S.party):"");
@@ -3374,6 +3389,10 @@ ELITE.irl=["irlmaid","irloff1","irlguard","irlnavy"];ELITE.prt=["prtair","prtdan
 ELITE.nld=["nldinsp","nldmaid","nldoff1","nldsci"];ELITE.ita=["itaoff1","itainsp","itamaid","itaair"];ELITE.fra=["fraassassin","fragoddess","frasci","fraair"];
 ELITE.gbr=["airship11gbr","airgbrv2","gbrnavy","gbrmaid"];
 
+/* 확대 막기: 두 손가락 확대(Safari gesture)·두 번 눌러 확대 */
+["gesturestart","gesturechange"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false});
+document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 function start(d){load(d);curCh=CH[S.ch]&&(S.ch==="ea"||S.shd.ea)?S.ch:"ea";try{titleHer()}catch(e){}bootLoad();go("title")}
 const hot=window.claude&&window.claude.hot;
 if(hot){try{hot.snapshot(()=>({S}))}catch(e){}}
