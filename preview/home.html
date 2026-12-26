@@ -7,13 +7,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0910;--ink:#f3eee8;--mute:rgba(243,238,232,.58);--faint:rgba(243,238,232,.14);--line:rgba(243,238,232,.18);--acc:#e8b86a;--acc2:#c2416b}
+:root{--bg:#0a0910;--ink:#f3eee8;--mute:rgba(243,238,232,.78);--faint:rgba(243,238,232,.14);--line:rgba(243,238,232,.18);--acc:#e8b86a;--acc2:#c2416b}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 #s{position:fixed;inset:0;overflow:hidden}
 /* 일러: 화면 오른쪽 2/3를 크게 차지 */
 .art{position:absolute;top:0;bottom:0;right:4%;width:62%;background:url(lobby.jpg) center 18%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%,#000 80%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 26%,#000 80%,transparent 100%)}
-.glow{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 62% 40%,rgba(194,65,107,.16),transparent 70%),linear-gradient(90deg,var(--bg) 18%,rgba(10,9,16,.55) 44%,transparent 62%),linear-gradient(0deg,rgba(10,9,16,.95) 0,transparent 34%),linear-gradient(180deg,rgba(10,9,16,.7) 0,transparent 16%)}
+.glow{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 62% 40%,rgba(194,65,107,.16),transparent 70%),linear-gradient(90deg,var(--bg) 18%,rgba(10,9,16,.55) 44%,transparent 62%),linear-gradient(0deg,rgba(10,9,16,.95) 0,transparent 34%),linear-gradient(180deg,rgba(10,9,16,.85) 0,transparent 18%),linear-gradient(270deg,rgba(10,9,16,.88) 0,rgba(10,9,16,.6) 16%,transparent 30%)}
 .grain{position:absolute;inset:0;opacity:.025;background-image:repeating-linear-gradient(115deg,#fff 0 1px,transparent 1px 7px)}
 /* 위 줄: 판·테두리 없이 글자와 얇은 선만 */
 .top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:22px;padding:calc(18px + env(safe-area-inset-top)) max(34px,env(safe-area-inset-right)) 0 max(34px,env(safe-area-inset-left))}
@@ -68,6 +68,16 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Noto Sa
 .go{width:260px;height:104px;padding:12px 26px 0 44px;bottom:calc(26px + env(safe-area-inset-bottom))}.go b{font-size:30px}.go b svg{width:30px;height:30px}.go small{font-size:10px}.go span{font-size:11px}
 .top{padding-top:calc(12px + env(safe-area-inset-top))}.mark{display:none}}
 .mark{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:11px;letter-spacing:.3em;color:rgba(243,238,232,.35)}
+/* 진국님 "글씨가 배경색 때문에 안 보임·칸 안 글이 다 안 보임" 고침 */
+.top,.menu a,.hero,.cur{text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.6)}
+.menu a small{color:rgba(243,238,232,.7);font-size:11px}
+.lv small,.tag,.news small,.go small{font-size:12px}
+.news{height:auto!important;min-height:104px;background:rgba(14,12,22,.82)!important}
+.news .tx{padding:16px 34px 16px 8px!important;flex:1}
+.news span{display:block;line-height:1.45}
+.go{height:auto!important;padding-bottom:16px!important}
+.quote{background:rgba(10,9,16,.45);padding:10px 16px 10px 18px}
+.mark{color:rgba(243,238,232,.55)}
 </style>
 </head>
 <body>
