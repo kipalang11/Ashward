@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="icon/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-title" content="ASHWARD">
-<script>/* 새 판이 올라가면: 처음 열 때는 바로 새로 불러오고, 앱으로 돌아올 때·10분마다 확인해서 "새 판" 띠를 띄움 */(function(){var V="20261227003046",shown=0;function go(t){location.replace(location.pathname+"?v="+t)}function chk(boot){try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;if(boot&&!sessionStorage.getItem("rl"+t)){sessionStorage.setItem("rl"+t,"1");go(t);return}if(shown||!document.body)return;shown=1;var d=document.createElement("div");d.style.cssText="position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483600;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;border-radius:12px;background:#2a1840;border:2px solid #e6c88a;color:#fff4dc;font:15px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.6)";d.innerHTML='<span>새 판이 나왔어요</span><button style="font:600 15px system-ui,sans-serif;padding:7px 14px;border-radius:9px;border:0;background:linear-gradient(#f3d79c,#c99a4e);color:#2a1408">지금 바꾸기</button>';d.querySelector("button").onclick=function(){go(t)};document.body.appendChild(d)}).catch(function(){})}catch(e){}}chk(1);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk(0)});addEventListener("pageshow",function(e){if(e.persisted)chk(0)});setInterval(function(){chk(0)},6e5)})();</script>
+<script>/* 새 판이 올라가면: 처음 열 때는 바로 새로 불러오고, 앱으로 돌아올 때·10분마다 확인해서 "새 판" 띠를 띄움 */(function(){var V="20261227003511",shown=0;function go(t){location.replace(location.pathname+"?v="+t)}function chk(boot){try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===V)return;if(boot&&!sessionStorage.getItem("rl"+t)){sessionStorage.setItem("rl"+t,"1");go(t);return}if(shown||!document.body)return;shown=1;var d=document.createElement("div");d.style.cssText="position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483600;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;border-radius:12px;background:#2a1840;border:2px solid #e6c88a;color:#fff4dc;font:15px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.6)";d.innerHTML='<span>새 판이 나왔어요</span><button style="font:600 15px system-ui,sans-serif;padding:7px 14px;border-radius:9px;border:0;background:linear-gradient(#f3d79c,#c99a4e);color:#2a1408">지금 바꾸기</button>';d.querySelector("button").onclick=function(){go(t)};document.body.appendChild(d)}).catch(function(){})}catch(e){}}chk(1);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk(0)});addEventListener("pageshow",function(e){if(e.persisted)chk(0)});setInterval(function(){chk(0)},6e5)})();</script>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#2a1840"><title>ASHWARD 동아시아 장 시험판</title>
 <meta name="claude:search" content="판타지 수집형 게임 ASHWARD의 동아시아 장 시험판. 가로 화면에서 세계지도로 지역을 고르고, 나라를 골라 옆에서 보는 진형 자동전투를 하고, 이기면 세뇌된 히로인을 해방해 기사의 성 명단에 합류시킨다. 기사단 레벨, 유대 선물, 별, 소환석 뽑기가 있고 어두운 보라와 금빛 화면에 일러스트 컷인이 나온다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1788,6 +1788,7 @@ html.short #gprep .gpb i{font-size:8px;padding:0 3px}
 html.short #home #hStage,html.short #home.lay #hStage{right:max(200px,calc(var(--sr) + 180px))!important}
 #hMenu{background:none!important;border-left:1px solid rgba(232,184,106,.22)}
 #hMenu button,#hMenu button *{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.7)}
+.ban{background-size:auto,var(--bsz,auto 140%)!important;background-position:0 0,var(--bpos,left center)!important}
 </style>
 </head>
 <body><div id="topTint"></div>
@@ -1798,7 +1799,7 @@ html.short #home #hStage,html.short #home.lay #hStage{right:max(200px,calc(var(-
   <div id="tBg"></div><div id="tRays"></div><div id="tHer"></div><div id="tDust"></div>
   <div class="logo ttl" aria-label="ASHWARD"><span>A</span><span>S</span><span>H</span><span>W</span><span>A</span><span>R</span><span>D</span></div>
   <div class="sub2">여신의 황혼</div>
-  <p>시험판 · 1~8장 · 수치와 대사는 임시예요 · <span class="bver">판 12.27 09:29</span></p>
+  <p>시험판 · 1~8장 · 수치와 대사는 임시예요 · <span class="bver">판 12.27 09:33</span></p>
   <div id="tProg"></div>
   <div id="tBtns">
     <button class="btn sub" id="bReset">처음부터 다시</button>
@@ -1812,7 +1813,7 @@ html.short #home #hStage,html.short #home.lay #hStage{right:max(200px,calc(var(-
   <div id="hBg"></div><div id="hGlow"></div>
   <div id="hStage"><div id="hHer" class="art"></div></div><div id="hShade"></div><div id="hSay"></div><div id="hName"></div>
   <div id="hTop">
-    <div id="hLv"><b id="hLvN">Lv 1</b><span>기사단</span></div><span class="bver hv">판 12.27 09:29</span>
+    <div id="hLv"><b id="hLvN">Lv 1</b><span>기사단</span></div><span class="bver hv">판 12.27 09:33</span>
     <span class="sp"></span>
     <div id="hRes" data-res></div>
     <button class="hsm fsb" style="display:none" aria-label="전체 화면">전체 화면</button><button class="hsm snd" aria-label="소리">소리 켬</button>
@@ -3747,8 +3748,10 @@ function drawBanners(){const L=banners(),I=$("hBanIn");banI=banI%L.length;
   I.innerHTML=L.map((b,i)=>'<button class="ban'+(i===banI?" on":"")+'" data-i="'+i+'"><b>'+esc(b.t)+'</b><span>'+esc(b.s)+'</span>'+(b.hot?'<em>받기</em>':'')+'</button>').join("");
   $("hBanDots").innerHTML=L.map((_,i)=>'<i class="'+(i===banI?"on":"")+'"></i>').join("");
   I.querySelectorAll(".ban").forEach(e=>{const b=L[e.dataset.i];e.onclick=b.go;const h=BY[b.k];
-    if(h&&h.c!=="shd"&&THR[h.k]){e.style.setProperty("--bimg",'url("th/th-'+h.k+'.webp")');e.style.backgroundSize="auto,92px auto";e.style.backgroundPosition="0 0,0 -10px"}
-    else if(h&&h.c!=="shd"&&ATLAS[h.a]){const G=h.q<0?1:2,col=h.q<0?0:h.q%2,row=h.q<0?0:Math.floor(h.q/2);e.style.setProperty("--bimg",'url("'+ATLAS[h.a]+'")');e.style.backgroundSize="auto,"+(G*92)+"px auto";e.style.backgroundPosition="0 0,"+(-col*92+0)+"px "+(-row*92*1.776-10)+"px"}
+    const bh=(I.offsetHeight||92),bw=Math.round(bh*1.25),fc=(h&&FACE[h.k])||[.5,.17],cx=bw*.36,cy=bh*.4;
+    /* 12-27 진국님 "왼쪽 메뉴에 일러가 짤려": 배너 일러 얼굴이 보이게 FACE 위치에 맞춤 */
+    if(h&&h.c!=="shd"&&THR[h.k]){const r=THR[h.k]||1.7765;e.style.setProperty("--bimg",'url("th/th-'+h.k+'.webp")');e.style.setProperty("--bsz",bw+"px auto");e.style.setProperty("--bpos",Math.round(cx-fc[0]*bw)+"px "+Math.round(Math.min(0,cy-fc[1]*bw*r))+"px")}
+    else if(h&&h.c!=="shd"&&ATLAS[h.a]){const G=h.q<0?1:2,col=h.q<0?0:h.q%2,row=h.q<0?0:Math.floor(h.q/2);e.style.setProperty("--bimg",'url("'+ATLAS[h.a]+'")');e.style.setProperty("--bsz",(G*bw)+"px auto");e.style.setProperty("--bpos",Math.round(cx-fc[0]*bw-col*bw)+"px "+Math.round(-row*bw*1.776+Math.min(0,cy-fc[1]*bw*1.776))+"px")}
     else e.style.setProperty("--bimg",'url("'+BG.castle+'")')});
   clearInterval(banT);banT=setInterval(()=>{if(cur!=="home"){clearInterval(banT);return}banI=(banI+1)%L.length;
     $("hBanIn").querySelectorAll(".ban").forEach((e,i)=>e.classList.toggle("on",i===banI));$("hBanDots").querySelectorAll("i").forEach((e,i)=>e.classList.toggle("on",i===banI))},5000)}
